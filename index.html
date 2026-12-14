@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doméstica Contábil | Dario & Alves — Gestão de Empregados Domésticos e eSocial</title>
+  <meta name="description" content="Gestão completa da sua empregada doméstica e do eSocial com segurança jurídica, baixo custo mensal e atendimento exclusivo desde 1975. Dario & Alves Contabilidade e RH." />
+
+  <!-- Google Fonts: Instrument Serif (Editorial Display) & Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              DEFAULT: '#F7F8FB',
+              soft: '#EDF1F7',
+              warm: '#E4EAF3',
+              card: '#FFFFFF',
+            },
+            brand: {
+              50: '#F2F6FC',
+              100: '#E3ECF8',
+              200: '#C5D7F0',
+              600: '#1B4382',
+              700: '#14356B',
+              DEFAULT: '#0E2A56', /* Azul-marinho oficial da logo Dario & Alves */
+              800: '#0B2145',
+              900: '#071733',
+              950: '#040E21',
+            },
+            gold: {
+              50: '#FCF8EE',
+              100: '#F6ECD3',
+              200: '#EAD39E',
+              400: '#C89B3C',
+              DEFAULT: '#A97C25', /* Dourado/ocre oficial dos elos da logo Dario & Alves */
+              600: '#8A631A',
+              700: '#6E4E13',
+            },
+            slateink: {
+              DEFAULT: '#0B1D3A',
+              muted: '#4A5B75',
+              subtle: '#6E7F99',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            logo: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'hairline': '0 1px 2px rgba(14, 42, 86, 0.05)',
+            'pill': '0 6px 20px -4px rgba(14, 42, 86, 0.14)',
+            'card': '0 16px 38px -14px rgba(14, 42, 86, 0.10)',
+            'float': '0 24px 52px -16px rgba(14, 42, 86, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --brand-navy: #0E2A56;
+      --brand-gold: #A97C25;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #F7F8FB;
+      color: #0B1D3A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, .text-balance {
+      text-wrap: balance;
+    }
+    p, li, .text-pretty {
+      text-wrap: pretty;
+    }
+    .font-display {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-feature-settings: "liga" 1, "kern" 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid #A97C25;
+      outline-offset: 2px;
+    }
+
+    .btn-tactile {
+      transition: transform 180ms var(--ease-out-quart), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.985);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 28s linear infinite;
+    }
+
+    /* Editorial Portrait Tone Matched to Brand Navy & Paper */
+    .hero-portrait-mask {
+      filter: grayscale(100%) contrast(1.18) brightness(1.03);
+      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 44%, #000 60%, transparent 98%);
+      mask-image: radial-gradient(ellipse 76% 84% at 50% 44%, #000 60%, transparent 98%);
+    }
+
+    /* 3D Orbit Stage & Brand Surfaces */
+    .orbit-stage {
+      perspective: 1200px;
+    }
+    .orbit-card {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      width: 196px;
+      margin-left: -98px;
+      margin-top: -38px;
+      will-change: transform, opacity, filter;
+      backface-visibility: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      .orbit-card {
+        width: 158px;
+        margin-left: -79px;
+        margin-top: -34px;
+      }
+    }
+    .orbit-surface-light {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(14, 42, 86, 0.13);
+      box-shadow: 0 16px 36px -12px rgba(14, 42, 86, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .orbit-surface-navy {
+      background: linear-gradient(150deg, rgba(14, 42, 86, 0.98), rgba(7, 23, 51, 0.97));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 155, 60, 0.35);
+      box-shadow: 0 20px 42px -12px rgba(7, 23, 51, 0.36);
+    }
+
+    /* Architectural Brand Navy Grid Surface */
+    .bg-navy-grid {
+      background-color: #0E2A56;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(169, 124, 37, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Custom Range Slider in Brand Navy & Gold */
+    input[type="range"].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #E3ECF8;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0E2A56;
+      border: 3px solid #C89B3C;
+      box-shadow: 0 2px 10px rgba(14, 42, 86, 0.3);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-out-quart);
+    }
+    input[type="range"].editorial-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].editorial-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0E2A56;
+      border: 3px solid #C89B3C;
+      box-shadow: 0 2px 10px rgba(14, 42, 86, 0.3);
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDF1F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B3C2D8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0E2A56;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AccountingService",
+        "@id": "https://domesticacontabil.com.br/#organization",
+        "name": "Doméstica Contábil — Dario & Alves Recursos Humanos",
+        "legalName": "Dario Alves Contabilidade Ltda",
+        "taxID": "05.923.550/0001-04",
+        "foundingDate": "1975",
+        "founder": [
+          { "@type": "Person", "name": "Mariza Dario Alves" },
+          { "@type": "Person", "name": "Jonas da Silva Alves" }
+        ],
+        "director": {
+          "@type": "Person",
+          "name": "Moysés Dario Alves",
+          "jobTitle": "CEO & Contador"
+        },
+        "url": "https://domesticacontabil.com.br/",
+        "telephone": "+55-21-2734-1580",
+        "email": "moyses@darioalves.com.br",
+        "description": "Gestão completa de empregados domésticos e eSocial com segurança jurídica, baixo custo mensal e atendimento exclusivo desde 1975.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Brasil"
+        },
+        "sameAs": [
+          "https://instagram.com/darioalves_contabil",
+          "https://facebook.com/domesticacontabil"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="selection:bg-brand selection:text-white">
+
+  <!-- REUSABLE SVG SYMBOL FOR OFFICIAL DARIO & ALVES EMBLEM (EXACT VECTOR REPLICA FALLBACK) -->
+  <svg class="hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="dario-alves-emblem" viewBox="0 0 240 240">
+      <circle cx="120" cy="120" r="113" fill="#FFFFFF" stroke="#0E2A56" stroke-width="4.5"/>
+      <!-- Right Gold Ring -->
+      <circle cx="158" cy="79" r="25" fill="none" stroke="#A97C25" stroke-width="10.5"/>
+      <!-- Left Gold Ring (Interlocking with clean white knockout) -->
+      <path d="M 114 57 A 25 25 0 1 1 136 101" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="butt"/>
+      <path d="M 115 57 A 25 25 0 1 1 136 101" fill="none" stroke="#A97C25" stroke-width="10.5" stroke-linecap="butt"/>
+      <!-- Interlock Overlap (Right ring passing over left ring at bottom-left) -->
+      <path d="M 139 62 A 25 25 0 0 0 137 94" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+      <path d="M 139 63 A 25 25 0 0 0 137 93" fill="none" stroke="#A97C25" stroke-width="10.5"/>
+      <!-- Navy DA Flowing Ligature -->
+      <!-- Knockout behind A right leg -->
+      <path d="M 107 52 L 136 107" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+      <!-- D Vertical + Top Curve -->
+      <path d="M 60 107 V 57 H 74 C 89 57 98 64 101 74" fill="none" stroke="#0E2A56" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <!-- Continuous Flowing Bottom of D into A -->
+      <path d="M 54.5 102 H 72 C 84 102 91 96 96 86 L 110 58 L 135 107" fill="none" stroke="#0E2A56" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <!-- Inner Curved Arc of A -->
+      <path d="M 103 86 C 107 95 115 101 124 102" fill="none" stroke="#0E2A56" stroke-width="10.5" stroke-linecap="butt"/>
+      <!-- DARIO & ALVES Typography -->
+      <text x="120" y="153" text-anchor="middle" fill="#0E2A56" font-family="Montserrat, Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" letter-spacing="0.8">DARIO</text>
+      <text x="61" y="179" text-anchor="middle" fill="#0E2A56" font-family="Montserrat, Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">&amp;</text>
+      <text x="131" y="191" text-anchor="middle" fill="#0E2A56" font-family="Montserrat, Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" letter-spacing="0.6">ALVES</text>
+    </symbol>
+  </svg>
+
+  <!-- TOP INSTITUTIONAL BAR IN BRAND NAVY -->
+  <div class="bg-brand-900 text-white/90 text-[11px] py-2 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+        <span><strong class="text-white font-semibold">Dario & Alves</strong> • Tradição em Contabilidade e Gestão de RH desde 1975</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 tabular-nums text-white/80">
+        <span>RJ • SP • Atendimento Digital em Todo o Brasil</span>
+        <span class="text-gold-400">|</span>
+        <a href="tel:+552127341580" class="hover:text-gold-400 transition">(21) 2734-1580</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL NAVIGATION BAR WITH OFFICIAL LOGO -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-brand/[0.09] shadow-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[80px]">
+
+        <!-- Brand Identity (Official Circular Logo + Title) -->
+        <a href="#" class="flex items-center gap-3.5 group">
+          <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-pill ring-1 ring-brand/15 group-hover:ring-gold transition-all shrink-0 overflow-hidden flex items-center justify-center">
+            <img
+              src="images.svg"
+              alt="Logo Dario & Alves"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full" aria-label="Dario & Alves"><use href="#dario-alves-emblem"/></svg>
+          </div>
+          <div class="leading-none">
+            <span class="block text-[16px] font-bold tracking-[-0.015em] text-brand">Doméstica Contábil</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.15em] text-gold-600 mt-1">Dario & Alves • Recursos Humanos</span>
+          </div>
+        </a>
+
+        <!-- Center Pill Navigation -->
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center bg-brand-50/90 border border-brand/[0.09] rounded-full p-1">
+          <a href="#quem-somos" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Quem Somos</a>
+          <a href="#solucoes" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Como Atuamos</a>
+          <a href="#categorias" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Categorias</a>
+          <a href="#simulador" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Simulador eSocial</a>
+          <a href="#parceiros" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Parceiros</a>
+          <a href="#faq" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateink-muted hover:text-brand hover:bg-white transition-all">Dúvidas</a>
+        </nav>
+
+        <!-- Primary Action in Brand Navy & Gold -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <a href="https://wa.me/5521971132183?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20especialista%20da%20Dom%C3%A9stica%20Cont%C3%A1bil%20(Dario%20%26%20Alves)." target="_blank" rel="noopener" class="btn-tactile tabular-nums px-3.5 py-2 rounded-full text-xs font-semibold text-brand hover:bg-brand-50">
+            (21) 97113-2183
+          </a>
+          <a href="#contato" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-brand hover:bg-brand-700 shadow-pill border border-brand-800">
+            <span>Consultar Preços</span>
+            <span aria-hidden="true" class="text-gold-400">↗</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-full bg-brand-50 border border-brand/15 text-brand hover:bg-brand-100 transition cursor-pointer" aria-label="Abrir menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand/10 px-4 pt-3 pb-6 space-y-1 shadow-float">
+      <a href="#quem-somos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Quem Somos (Moysés Dario Alves)</a>
+      <a href="#solucoes" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Como Atuamos (Mensal & Pontual)</a>
+      <a href="#categorias" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Categorias Atendidas</a>
+      <a href="#simulador" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Simulador de Custos eSocial</a>
+      <a href="#parceiros" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Para Contadores e Advogados</a>
+      <a href="#depoimentos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Depoimentos</a>
+      <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Dúvidas Frequentes</a>
+      <a href="#unidades" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-brand hover:bg-brand-50">Unidades • RJ & SP</a>
+      <div class="pt-3 grid grid-cols-1 gap-2">
+        <a href="https://wa.me/5521971132183?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20especialista%20da%20Dom%C3%A9stica%20Cont%C3%A1bil." target="_blank" rel="noopener" class="w-full text-center py-3 rounded-full bg-brand-50 border border-brand/20 text-brand font-semibold text-xs">
+          WhatsApp Direto • (21) 97113-2183
+        </a>
+        <a href="#contato" class="mobile-link w-full text-center py-3 rounded-full bg-brand text-white font-semibold text-xs">
+          Consultar Preços ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH BRAND NAVY & INTERLOCKING GOLD RINGS IDENTITY -->
+  <section class="relative overflow-hidden bg-paper pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <!-- Subtle Brand Aura -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-gradient-to-r from-brand-100/70 via-gold-100/45 to-brand-100/70 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top Right Rotating Brand Stamp (Navy + Interlocking Gold Rings) -->
+      <div class="hidden md:flex justify-end mb-2 lg:-mb-12 relative z-20">
+        <a href="#quem-somos" class="group relative w-[96px] h-[96px] rounded-full bg-white border border-brand/15 shadow-pill flex items-center justify-center hover:border-gold transition-colors" title="Conheça a Dario & Alves — Desde 1975">
+          <svg viewBox="0 0 100 100" class="w-full h-full animate-spin-slow p-1.5">
+            <defs>
+              <path id="stampCircle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+            </defs>
+            <text fill="#0E2A56" font-size="7.9" font-weight="700" letter-spacing="2.2">
+              <textPath href="#stampCircle">• DARIO &amp; ALVES • DESDE 1975 •</textPath>
+            </text>
+          </svg>
+          <!-- Mini Interlocking Gold Rings in Stamp Center -->
+          <span class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 36 22" class="w-6 h-4" fill="none">
+              <circle cx="14" cy="11" r="7" stroke="#A97C25" stroke-width="2.6"/>
+              <circle cx="22" cy="11" r="7" stroke="#A97C25" stroke-width="2.6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Editorial Headline & Value Proposition -->
+      <div class="max-w-3xl mx-auto text-center space-y-5 relative z-20">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-brand/15 shadow-hairline">
+          <svg viewBox="0 0 28 16" class="w-4 h-3 shrink-0" fill="none" aria-hidden="true">
+            <circle cx="10" cy="8" r="5.5" stroke="#A97C25" stroke-width="2.4"/>
+            <circle cx="18" cy="8" r="5.5" stroke="#A97C25" stroke-width="2.4"/>
+          </svg>
+          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand">Especialistas em eSocial Doméstico</span>
+        </div>
+
+        <h1 class="font-display text-[50px] sm:text-[68px] lg:text-[80px] font-normal text-brand leading-[0.96] tracking-[-0.025em]">
+          Gestão doméstica clara<br />
+          <span class="italic text-gold-600">para uma casa tranquila.</span>
+        </h1>
+
+        <p class="text-sm sm:text-[16px] text-slateink-muted max-w-xl mx-auto leading-[1.65]">
+          Cuidamos de toda a rotina do eSocial, folha de pagamento, férias, 13º e orientação jurídica preventiva* com a tradição da <strong class="text-brand font-semibold">Dario & Alves</strong> desde 1975.
+        </p>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="#contato" class="btn-tactile inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand hover:bg-brand-700 shadow-float">
+            <span>Falar com especialista</span>
+            <span aria-hidden="true" class="text-gold-400">→</span>
+          </a>
+          <a href="#simulador" class="btn-tactile inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-brand bg-white hover:bg-brand-50 border border-brand/15 shadow-hairline">
+            <span class="w-5 h-5 rounded-full bg-gold-50 border border-gold/30 text-gold-600 text-[10px] flex items-center justify-center font-bold">R$</span>
+            <span>Simular guia DAE</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Central Visual Composition: Portrait + 3D Orbit + Connected Callouts -->
+      <div class="relative mt-8 lg:mt-4 max-w-6xl mx-auto">
+
+        <!-- Desktop Hairline Curved Connectors in Brand Navy & Gold -->
+        <svg viewBox="0 0 1100 450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hidden lg:block w-full h-[440px] pointer-events-none select-none">
+          <path d="M 190 148 C 242 238, 295 262, 378 250" stroke="#0E2A56" stroke-opacity="0.18" stroke-width="1.1"/>
+          <path d="M 722 248 C 808 262, 868 230, 910 152" stroke="#A97C25" stroke-opacity="0.28" stroke-width="1.1"/>
+          <ellipse cx="550" cy="242" rx="280" ry="62" transform="rotate(-6 550 242)" stroke="#0E2A56" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="3 5"/>
+        </svg>
+
+        <!-- 3D Orbit Stage -->
+        <div id="hero-orbit-stage" class="orbit-stage relative lg:absolute lg:inset-0 h-[360px] sm:h-[410px] lg:h-full flex items-end justify-center overflow-visible select-none">
+
+          <!-- Subtle Studio Halo -->
+          <div aria-hidden="true" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/90 blur-2xl pointer-events-none" style="z-index: 5;"></div>
+
+          <!-- Editorial High-Contrast Portrait -->
+          <div class="relative w-64 sm:w-80 lg:w-[332px] h-[325px] sm:h-[380px] lg:h-[405px] flex items-end justify-center pointer-events-none" style="z-index: 20;">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+              onerror="this.src='https://placehold.co/700x820/F7F8FB/0E2A56?text=Dario+%26+Alves'"
+              alt="Tranquilidade na gestão doméstica — Dario & Alves"
+              class="hero-portrait-mask w-full h-full object-cover object-top"
+            />
+            <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper via-paper/85 to-transparent"></div>
+          </div>
+
+          <!-- Orbiting Card 1 -->
+          <a href="#solucoes" class="orbit-card orbit-surface-light rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:border-brand/35" data-orbit-index="0">
+            <span class="w-8 h-8 rounded-xl bg-brand-50 border border-brand/15 text-brand flex items-center justify-center shrink-0 text-xs font-bold tabular-nums">01</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-brand truncate">Guia DAE em Dia</strong>
+              <span class="block text-[11px] text-slateink-muted truncate">Zero atrasos ou multas</span>
+            </span>
+          </a>
+
+          <!-- Orbiting Card 2 -->
+          <a href="#solucoes" class="orbit-card orbit-surface-light rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:border-brand/35" data-orbit-index="1">
+            <span class="w-8 h-8 rounded-xl bg-brand-50 border border-brand/15 text-brand flex items-center justify-center shrink-0 text-xs font-bold tabular-nums">02</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-brand truncate">Folha & Ponto</strong>
+              <span class="block text-[11px] text-slateink-muted truncate">Recibos prontos no mês</span>
+            </span>
+          </a>
+
+          <!-- Orbiting Card 3 (Brand Navy & Gold) -->
+          <a href="#quem-somos" class="orbit-card orbit-surface-navy rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-orbit-index="2">
+            <span class="w-8 h-8 rounded-xl bg-white/10 border border-gold-400/40 text-gold-400 flex items-center justify-center shrink-0 text-xs font-bold tabular-nums">75</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-white truncate">Desde 1975</strong>
+              <span class="block text-[11px] text-brand-100 truncate">Dario & Alves • 50+ anos</span>
+            </span>
+          </a>
+
+          <!-- Orbiting Card 4 -->
+          <a href="#simulador" class="orbit-card orbit-surface-light rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:border-gold" data-orbit-index="3">
+            <span class="w-8 h-8 rounded-xl bg-gold-50 border border-gold/30 text-gold-600 flex items-center justify-center shrink-0 text-xs font-bold tabular-nums">13º</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-brand truncate">Férias & 13º</strong>
+              <span class="block text-[11px] text-slateink-muted truncate">Cálculos e avisos exatos</span>
+            </span>
+          </a>
+
+          <!-- Orbiting Card 5 -->
+          <a href="#categorias" class="orbit-card orbit-surface-light rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:border-brand/35" data-orbit-index="4">
+            <span class="w-8 h-8 rounded-xl bg-brand-50 border border-brand/15 text-brand flex items-center justify-center shrink-0 text-xs font-bold">LC</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-brand truncate">CTPS Digital</strong>
+              <span class="block text-[11px] text-slateink-muted truncate">Admissão e regularização</span>
+            </span>
+          </a>
+
+          <!-- Orbiting Card 6 (Brand Navy & Gold) -->
+          <a href="#contato" class="orbit-card orbit-surface-navy rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer" data-orbit-index="5">
+            <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold-400/40 text-gold-400 flex items-center justify-center shrink-0 text-xs font-bold">✦</span>
+            <span class="min-w-0">
+              <strong class="block text-xs font-bold text-white truncate">Sem Fidelidade</strong>
+              <span class="block text-[11px] text-brand-100 truncate">Garantia em contrato</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Outer Callout Left -->
+        <div class="mt-4 lg:mt-0 lg:absolute lg:top-4 lg:left-2 z-30 max-w-[228px] mx-auto lg:mx-0 bg-white rounded-2xl p-4 border border-brand/12 shadow-card lg:-rotate-2 hover:rotate-0 transition-transform">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-600">Praticidade Total</span>
+            <span class="w-2 h-2 rounded-full bg-brand"></span>
+          </div>
+          <h2 class="text-xs font-bold text-brand leading-snug">Nenhum sistema para alimentar.</h2>
+          <p class="text-[11px] text-slateink-muted mt-1 leading-relaxed">Receba guias e recibos prontos por e-mail e WhatsApp todo mês.</p>
+        </div>
+
+        <!-- Outer Callout Right -->
+        <div class="mt-3 lg:mt-0 lg:absolute lg:top-6 lg:right-2 z-30 max-w-[232px] mx-auto lg:mx-0 bg-white rounded-2xl p-4 border border-brand/12 shadow-card lg:rotate-2 hover:rotate-0 transition-transform">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-600">RJ • SP • Brasil</span>
+            <span class="text-[10px] font-bold text-brand bg-brand-50 px-2 py-0.5 rounded-full">CRC Ativo</span>
+          </div>
+          <h2 class="text-xs font-bold text-brand leading-snug">Analista dedicado à sua conta.</h2>
+          <p class="text-[11px] text-slateink-muted mt-1 leading-relaxed">Responsabilidade contratual sobre prazos e cálculos trabalhistas.</p>
+        </div>
+
+        <!-- Bottom Editorial Ledger Strip -->
+        <div class="mt-8 lg:mt-3 pt-6 border-t border-brand/10 flex flex-col sm:flex-row items-center justify-between gap-6 relative z-30">
+          <div class="flex items-center gap-4">
+            <div class="flex -space-x-2">
+              <span class="w-8 h-8 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-paper">AM</span>
+              <span class="w-8 h-8 rounded-full bg-brand-100 text-brand text-[10px] font-bold flex items-center justify-center ring-2 ring-paper">SA</span>
+              <span class="w-8 h-8 rounded-full bg-gold text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-paper">PL</span>
+              <span class="w-8 h-8 rounded-full bg-white border border-brand/20 text-brand text-[10px] font-bold flex items-center justify-center ring-2 ring-paper">JR</span>
+            </div>
+            <p class="text-xs text-slateink-muted leading-snug">
+              Tradição <strong class="text-brand font-semibold">Dario & Alves</strong> desde <strong class="text-brand tabular-nums">1975</strong><br />
+              atendendo famílias e escritórios em todo o país.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-6 text-xs text-slateink-muted tabular-nums">
+            <div>
+              <span class="block font-bold text-brand">3 Unidades</span>
+              <span class="text-[11px] text-slateink-subtle">Botafogo • Rio Bonito • Vila Olímpia</span>
+            </div>
+            <span class="h-7 w-px bg-brand/12" aria-hidden="true"></span>
+            <div class="text-right">
+              <span class="block font-bold text-brand">Zero Fidelidade</span>
+              <span class="text-[11px] text-slateink-subtle">Garantia integral em contrato</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS SECTION (WITH MOYSÉS DARIO ALVES PHOTO & OFFICIAL LOGO) -->
+  <section id="quem-somos" class="py-20 lg:py-28 bg-white border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Editorial Column: Official Brand Emblem, Aristotle Quote & Three Pillars -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-8 sm:p-9 rounded-3xl bg-navy-grid text-white shadow-float border border-brand-800 space-y-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-hairline overflow-hidden flex items-center justify-center shrink-0">
+                  <img
+                    src="images.svg"
+                    alt="Emblema Dario & Alves"
+                    class="w-full h-full object-contain rounded-full"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">Nossa Filosofia</span>
+                  <span class="block text-xs text-brand-100">Dario & Alves • Desde 1975</span>
+                </div>
+              </div>
+              <span class="text-gold-400 font-display text-4xl leading-none">“</span>
+            </div>
+
+            <blockquote class="font-display text-[28px] sm:text-[32px] font-normal leading-[1.15] text-white">
+              Somos o que repetidamente fazemos. A excelência, portanto, não é um feito, mas um hábito.
+            </blockquote>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-200 pt-3 border-t border-white/12">
+              Aristóteles
+            </p>
+          </div>
+
+          <!-- Three Pillars in Brand Navy & Gold -->
+          <div class="rounded-2xl bg-paper border border-brand/10 divide-y divide-brand/10">
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-brand">Empregados</h3>
+                <p class="text-xs text-slateink-muted mt-1 leading-relaxed">Cumprimento rigoroso das obrigações mensais e gestão completa do eSocial Doméstico.</p>
+              </div>
+              <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">01</span>
+            </div>
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-brand">Família</h3>
+                <p class="text-xs text-slateink-muted mt-1 leading-relaxed">Tranquilidade para você dedicar seu tempo exclusivamente ao que é mais importante.</p>
+              </div>
+              <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">02</span>
+            </div>
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-brand">Jurídico*</h3>
+                <p class="text-xs text-slateink-muted mt-1 leading-relaxed">Orientação preventiva e boas práticas nas relações entre empregadores e empregados.</p>
+              </div>
+              <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">03</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Story Column + Moysés Dario Alves Executive Card -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-0.5 bg-gold"></span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Quem Somos • Conheça a Nossa História</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+              Mais de cinco décadas de tradição na gestão de pessoas.
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-slateink-muted text-sm sm:text-[15.5px] leading-[1.7]">
+            <p>
+              No ano de <strong class="text-brand font-bold tabular-nums">1975</strong>, o jovem casal de contabilistas <strong class="text-brand font-semibold">Mariza Dario Alves</strong> e <strong class="text-brand font-semibold">Jonas da Silva Alves</strong> deu início a uma longa e bem-sucedida carreira empresarial. Somos especialistas na gestão de pessoal para pessoas físicas e jurídicas, mantendo a mesma excelência do casal fundador.
+            </p>
+            <p>
+              Garantimos o cumprimento integral da legislação trabalhista e as melhores práticas no <strong class="text-brand font-semibold">eSocial Doméstico</strong>, unindo segurança contábil, transparência e atendimento humano próximo em todos os níveis.
+            </p>
+          </div>
+
+          <!-- Executive Leadership Card featuring Moysés Dario Alves Photo -->
+          <div class="bg-gradient-to-br from-brand-50/90 via-white to-gold-50/70 rounded-3xl border border-brand/15 p-6 sm:p-8 shadow-card">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <!-- Moysés Dario Alves Official Portrait -->
+              <div class="relative shrink-0">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 bg-gradient-to-br from-brand via-brand-700 to-gold shadow-pill">
+                  <div class="w-full h-full rounded-xl overflow-hidden bg-brand-50">
+                    <img
+                      src="image_e93d2a.jpg"
+                      alt="Moysés Dario Alves — Diretor Dario & Alves"
+                      class="w-full h-full object-cover object-[56%_18%] scale-[1.28]"
+                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <div class="hidden w-full h-full bg-brand text-gold-400 font-display text-4xl flex items-center justify-center">
+                      MD
+                    </div>
+                  </div>
+                </div>
+                <!-- Mini Official Brand Seal Badge -->
+                <div class="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-white p-0.5 shadow-md ring-1 ring-brand/15 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="images.svg"
+                    alt="Selo Dario & Alves"
+                    class="w-full h-full object-contain rounded-full"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+                </div>
+              </div>
+
+              <!-- Welcome Message & Credentials -->
+              <div class="space-y-4 text-center sm:text-left flex-1">
+                <p class="font-display text-2xl sm:text-[27px] italic text-brand leading-snug">
+                  “Seja bem-vindo! Será um prazer poder compartilhar essa experiência com você também.”
+                </p>
+                <div class="pt-3 border-t border-brand/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-bold text-brand">Moysés Dario Alves</p>
+                    <p class="text-xs text-slateink-muted">CEO & Contador • Dario & Alves Contabilidade e RH</p>
+                  </div>
+                  <div class="flex flex-wrap justify-center sm:justify-end items-center gap-2">
+                    <span class="text-[11px] font-semibold text-brand bg-white border border-brand/15 px-3 py-1 rounded-full">2ª Geração • CRC Ativo</span>
+                    <span class="text-[11px] font-semibold text-gold-700 bg-gold-100/80 border border-gold/30 px-3 py-1 rounded-full">Assinatura em 1 Clique</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO ATUAMOS: MENSAL vs. PONTUAL -->
+  <section id="solucoes" class="py-20 lg:py-28 bg-paper border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-10">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Como Atuamos</span>
+        <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+          Assessoria contínua ou pontual, desenhada para sua necessidade.
+        </h2>
+        <p class="text-sm sm:text-[15px] text-slateink-muted leading-relaxed">
+          Delegue toda a rotina anual da sua casa por um baixo custo mensal ou contrate tarefas e procedimentos específicos sob demanda.
+        </p>
+      </div>
+
+      <!-- Tactile Segmented Control in Brand Navy -->
+      <div class="flex justify-center mb-10">
+        <div role="tablist" aria-label="Modalidades de atendimento" class="inline-flex p-1.5 bg-white rounded-full border border-brand/15 shadow-hairline">
+          <button id="tab-mensal" role="tab" aria-selected="true" type="button" onclick="switchServiceTab('mensal')" class="btn-tactile px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand text-white shadow-pill cursor-pointer">
+            Sob Medida Para Sua Família (Mensal)
+          </button>
+          <button id="tab-pontual" role="tab" aria-selected="false" type="button" onclick="switchServiceTab('pontual')" class="btn-tactile px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slateink-muted hover:text-brand cursor-pointer">
+            Sob Medida Para Você (Pontual)
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: ASSESSORIA MENSAL -->
+      <div id="panel-mensal" class="bg-white rounded-3xl border border-brand/12 shadow-card overflow-hidden">
+        <div class="p-6 sm:p-10 border-b border-brand/10 bg-gradient-to-r from-brand-50/50 via-white to-gold-50/40 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-600">
+              <span>Plano Mensal Completo</span>
+              <span>•</span>
+              <span>Sem Taxas Extras no 13º ou Férias</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl text-brand">Sob Medida Para Sua Família</h3>
+            <p class="text-xs sm:text-sm text-slateink-muted leading-relaxed">
+              Com atendimento exclusivo e personalizado, cuidamos do eSocial e de toda documentação da sua empregada doméstica com orientação jurídica* e alto valor agregado.
+            </p>
+          </div>
+          <a href="#contato" onclick="selectModalidade('Assessoria Mensal Completa')" class="btn-tactile shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand hover:bg-brand-700 shadow-pill">
+            <span>Consultar Valor Mensal</span>
+            <span class="text-gold-400">↗</span>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand/10">
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">01</span>
+            <h4 class="font-bold text-brand text-sm">Admissão e regularização de vínculos</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Contrato de trabalho personalizado, cadastro no eSocial e instruções para CTPS Digital.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">02</span>
+            <h4 class="font-bold text-brand text-sm">Geração mensal do eSocial</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Fechamento da folha mensal, emissão da guia única DAE e recibos de salário prontos.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">03</span>
+            <h4 class="font-bold text-brand text-sm">Processamento de férias e 13º Salário</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Controle de períodos aquisitivos, avisos prévios, recibos e processamento das parcelas do 13º.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">04</span>
+            <h4 class="font-bold text-brand text-sm">Cálculo mensal do vale-transporte</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Apuração exata por dias úteis, aplicação do desconto legal de 6% e envio de recibos.</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-brand/10 divide-y sm:divide-y-0 sm:divide-x divide-brand/10">
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">05</span>
+            <h4 class="font-bold text-brand text-sm">Controle de jornada e horas extras</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Folha de ponto mensal, cálculo de horas extras, adicional noturno e demais adicionais.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">06</span>
+            <h4 class="font-bold text-brand text-sm">Salário-maternidade e benefícios</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Gestão completa de afastamentos previdenciários, auxílio-doença e licença-maternidade.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">07</span>
+            <h4 class="font-bold text-brand text-sm">Demissão e rescisão</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Cálculo rescisório detalhado, termo de quitação, baixa na CTPS Digital e guias de FGTS.</p>
+          </div>
+          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
+            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">08</span>
+            <h4 class="font-bold text-brand text-sm">Orientações e retroativos</h4>
+            <p class="text-xs text-slateink-muted leading-relaxed">Esclarecimento permanente de dúvidas no dia a dia e processamento de competências retroativas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: SERVIÇOS PONTUAIS -->
+      <div id="panel-pontual" class="hidden bg-white rounded-3xl border border-brand/12 shadow-card overflow-hidden">
+        <div class="p-6 sm:p-10 border-b border-brand/10 bg-gradient-to-r from-gold-50/60 via-white to-brand-50/40 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-600">
+              <span>Contratação Avulsa</span>
+              <span>•</span>
+              <span>Procedimentos Específicos</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl text-brand">Sob Medida Para Você</h3>
+            <p class="text-xs sm:text-sm text-slateink-muted leading-relaxed">
+              Se é você mesmo quem executa as rotinas trabalhistas da sua doméstica, conte com nossa assessoria para tarefas pontuais:
+            </p>
+          </div>
+          <a href="#contato" onclick="selectModalidade('Serviço Pontual / Avulso')" class="btn-tactile shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand hover:bg-brand-700 shadow-pill">
+            <span>Solicitar Orçamento Pontual</span>
+            <span class="text-gold-400">↗</span>
+          </a>
+        </div>
+
+        <div class="p-6 sm:p-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">01</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Admissão e regularização de vínculos</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">02</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Cadastro inicial no eSocial</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">03</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Demissão e rescisão completa</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">04</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Geração mensal avulsa da guia do eSocial</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">05</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Processamento de períodos retroativos</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">06</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Processamento de férias e 13º Salário</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">07</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Cálculo técnico de vale-transporte</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">08</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Controle de jornada, ponto e horas extras</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">09</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Gestão de salário-maternidade e benefícios</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">10</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Esclarecimento de dúvidas e orientações</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">11</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Auditoria no eSocial e correção de falhas</span>
+          </div>
+          <div class="flex items-baseline gap-3 py-2.5 border-b border-brand/10">
+            <span class="text-xs font-mono font-bold text-gold-600 tabular-nums">12</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand">Multa do FGTS (optantes antes de 10/2015)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confidential Regularization Callout -->
+      <div class="mt-8 rounded-3xl bg-gold-50 border border-gold/35 p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-700">Regularização Trabalhista • Sigilo Contratual</span>
+          <h3 class="font-display text-2xl sm:text-3xl text-brand">Tem um empregado doméstico irregular ou com pendências no eSocial?</h3>
+          <p class="text-xs sm:text-sm text-slateink-muted leading-relaxed">
+            Fazemos o levantamento e a correção de todas as pendências no eSocial Doméstico: assinatura retroativa da carteira, folhas e guias atrasadas, complementos de piso salarial e regularização de férias.
+          </p>
+        </div>
+        <a href="#contato" onclick="selectModalidade('Serviço Pontual / Regularização')" class="btn-tactile shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-brand bg-white border border-brand/20 hover:border-brand shadow-hairline">
+          <span>Solicitar diagnóstico sigiloso</span>
+          <span class="text-gold-600">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CATEGORIAS ATENDIDAS (LC 150/2015) -->
+  <section id="categorias" class="py-20 lg:py-28 bg-white border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-0.5 bg-gold"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Lei Complementar 150/2015</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+            Solução perfeita para todos os colaboradores da sua família.
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slateink-muted max-w-md leading-relaxed">
+          Enquadram-se maiores de 18 anos que prestam serviços contínuos e sem finalidade lucrativa no âmbito residencial por <strong class="text-brand font-semibold">mais de 2 dias por semana</strong>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Rotina do Lar</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Faxineiras, cozinheiras, arrumadeiras, lavadeiras e passadeiras</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Gestão de piso regional, vale-transporte e jornada integral ou parcial.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Saúde & Assistência</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Cuidadoras de idosos, acompanhantes, fisioterapeutas e enfermeiras</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Controle preciso de escalas 12x36, adicional noturno e plantões residenciais.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Cuidado Infantil</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Babás e acompanhantes</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Apuração de horas extras, viagens em acompanhamento familiar e pernoites.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Mobilidade</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Motorista particular</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Registro de jornada externa, intervalos intrajornada e deslocamentos.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Propriedades & Jardins</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Caseiro, jardineiro, adestrador e cuidador de animais</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Cláusulas seguras de moradia no local de trabalho conforme a legislação.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Náutica & Aviação</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Marinheiro e piloto de aeronaves</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Enquadramento técnico para embarcações e aeronaves de uso particular.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Segurança Residencial</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Vigia</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Gestão de turnos noturnos, hora noturna reduzida e descansos semanais.</p>
+        </article>
+
+        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Administração do Lar</span>
+          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Secretária particular</h3>
+          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Organização executiva da residência, compras e supervisão da rotina familiar.</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SIMULADOR INTERATIVO DE CUSTOS NO ESOCIAL -->
+  <section id="simulador" class="py-20 lg:py-28 bg-paper border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Planejamento Familiar</span>
+        <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+          Simulador de encargos no eSocial.
+        </h2>
+        <p class="text-sm sm:text-[15px] text-slateink-muted">
+          Informe o salário bruto para estimar os encargos patronais obrigatórios da guia DAE (20%) e a reserva mensal recomendada para 13º e férias.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-brand/12 shadow-card p-6 sm:p-10 lg:p-12">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Controls & Breakdown -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="space-y-4">
+              <div class="flex items-baseline justify-between">
+                <label for="sim-salario" class="text-xs font-bold uppercase tracking-[0.12em] text-brand">Salário Bruto Mensal</label>
+                <span class="text-xs text-slateink-subtle">Jornada integral (44h/sem)</span>
+              </div>
+
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gold-600 font-bold text-base">R$</span>
+                <input
+                  type="number"
+                  id="sim-salario"
+                  min="800"
+                  max="20000"
+                  step="10"
+                  value="1804"
+                  class="tabular-nums w-full pl-12 pr-4 py-3.5 text-xl font-bold text-brand bg-paper border border-brand/15 rounded-2xl focus:bg-white focus:border-brand transition"
+                />
+              </div>
+
+              <!-- Tactile Range Slider -->
+              <div class="pt-1">
+                <input
+                  type="range"
+                  id="sim-slider"
+                  min="1621"
+                  max="10000"
+                  step="10"
+                  value="1804"
+                  aria-label="Deslizar valor do salário bruto"
+                  class="editorial-slider"
+                />
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setSimSalary(1621)" class="btn-tactile tabular-nums px-3.5 py-1.5 text-xs font-semibold rounded-full bg-brand-50 hover:bg-brand hover:text-white text-brand border border-brand/12 cursor-pointer">R$ 1.621 (Mín. RJ/Fed)</button>
+                <button type="button" onclick="setSimSalary(1804)" class="btn-tactile tabular-nums px-3.5 py-1.5 text-xs font-semibold rounded-full bg-brand-50 hover:bg-brand hover:text-white text-brand border border-brand/12 cursor-pointer">R$ 1.804 (Piso SP)</button>
+                <button type="button" onclick="setSimSalary(2600)" class="btn-tactile tabular-nums px-3.5 py-1.5 text-xs font-semibold rounded-full bg-brand-50 hover:bg-brand hover:text-white text-brand border border-brand/12 cursor-pointer">R$ 2.600</button>
+                <button type="button" onclick="setSimSalary(4000)" class="btn-tactile tabular-nums px-3.5 py-1.5 text-xs font-semibold rounded-full bg-brand-50 hover:bg-brand hover:text-white text-brand border border-brand/12 cursor-pointer">R$ 4.000</button>
+              </div>
+            </div>
+
+            <!-- Ledger Table with Tabular Numerals -->
+            <div class="rounded-2xl bg-paper border border-brand/10 p-5 space-y-3 text-xs sm:text-sm tabular-nums">
+              <div class="flex justify-between text-slateink-muted">
+                <span>INSS Patronal (8,0%)</span>
+                <span id="sim-inss-patronal" class="font-semibold text-brand">R$ 144,32</span>
+              </div>
+              <div class="flex justify-between text-slateink-muted">
+                <span>FGTS Mensal (8,0%)</span>
+                <span id="sim-fgts" class="font-semibold text-brand">R$ 144,32</span>
+              </div>
+              <div class="flex justify-between text-slateink-muted">
+                <span>Antecipação Multa FGTS (3,2%)</span>
+                <span id="sim-fgts-multa" class="font-semibold text-brand">R$ 57,73</span>
+              </div>
+              <div class="flex justify-between text-slateink-muted">
+                <span>Seguro Acidente de Trabalho SAT/GILRAT (0,8%)</span>
+                <span id="sim-gilrat" class="font-semibold text-brand">R$ 14,43</span>
+              </div>
+              <div class="pt-3 border-t border-brand/12 flex justify-between font-bold text-brand">
+                <span>Encargos do Empregador na DAE (20,0%)</span>
+                <span id="sim-total-patronal" class="text-gold-600">R$ 360,80</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Executive Summary Panel in Brand Navy & Gold -->
+          <div class="lg:col-span-6">
+            <div class="bg-navy-grid text-white rounded-3xl p-7 sm:p-9 space-y-6 shadow-float border border-brand-800 tabular-nums">
+              <div class="pb-6 border-b border-white/12 flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">Investimento Mensal Direto</span>
+                  <p class="text-4xl sm:text-[44px] font-bold tracking-[-0.02em] text-white mt-2 leading-none" id="sim-custo-mensal-total">R$ 2.164,80</p>
+                  <p class="text-xs text-brand-100/80 mt-2">Salário Bruto + Encargos Patronais da Guia DAE (20%)</p>
+                </div>
+                <svg viewBox="0 0 36 22" class="w-9 h-6 shrink-0 mt-1" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="11" r="7.5" stroke="#C89B3C" stroke-width="2.6"/>
+                  <circle cx="22" cy="11" r="7.5" stroke="#C89B3C" stroke-width="2.6"/>
+                </svg>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4">
+                  <p class="text-[11px] text-brand-100">INSS retido do colaborador</p>
+                  <p class="text-lg font-bold text-white mt-1" id="sim-inss-empregado">R$ 139,07</p>
+                  <p class="text-[11px] text-brand-200/70 mt-0.5">Abatido do salário líquido</p>
+                </div>
+                <div class="bg-gold/15 border border-gold-400/35 rounded-2xl p-4">
+                  <p class="text-[11px] text-gold-200">Provisão (13º + Férias + 1/3 + DAE)</p>
+                  <p class="text-lg font-bold text-gold-400 mt-1" id="sim-provisao-anual">R$ 420,93 / mês</p>
+                  <p class="text-[11px] text-gold-100/75 mt-0.5">Custo real diluído no ano</p>
+                </div>
+              </div>
+
+              <p class="text-xs text-brand-100/80 leading-relaxed">
+                Na guia única DAE são recolhidos os 20% patronais junto ao INSS descontado do empregado. Nossa assessoria entrega tudo conferido para você nunca pagar multas.
+              </p>
+
+              <button type="button" onclick="sendSimulationToWhatsApp()" class="btn-tactile w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-xs sm:text-sm font-bold text-brand bg-gold-400 hover:bg-gold-200 transition cursor-pointer">
+                <span>Receber simulação + proposta no WhatsApp</span>
+                <span>↗</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PARA CONTADORES E ADVOGADOS (B2B) -->
+  <section id="parceiros" class="py-20 bg-navy-grid text-white border-t border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white/[0.05] border border-gold-400/30 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2">
+            <svg viewBox="0 0 28 16" class="w-5 h-3.5" fill="none" aria-hidden="true">
+              <circle cx="10" cy="8" r="5.5" stroke="#C89B3C" stroke-width="2.4"/>
+              <circle cx="18" cy="8" r="5.5" stroke="#C89B3C" stroke-width="2.4"/>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-400">Parceria B2B • Terceirização Especializada</span>
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-normal text-white leading-[1.04]">
+            Para Contadores e Advogados.
+          </h2>
+          <p class="text-sm sm:text-[15px] text-brand-100 leading-relaxed">
+            Se você possui um escritório de contabilidade, advocacia ou recursos humanos, terceirize a gestão de empregados domésticos conosco. Reduza custos operacionais, aumente a rentabilidade da sua carteira e amplie seu portfólio com total segurança técnica.
+          </p>
+        </div>
+        <a href="#contato" onclick="selectModalidade('Parceria para Contadores / Advogados')" class="btn-tactile shrink-0 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-xs sm:text-sm font-bold text-brand bg-white hover:bg-gold-50 shadow-float">
+          <span>Agregar valor ao meu escritório</span>
+          <span class="text-gold-600">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="py-20 lg:py-28 bg-white border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-14">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Depoimentos Reais</span>
+        <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+          A confiança de quem está com a Dario & Alves há décadas.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full tabular-nums">Cliente desde 2006</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Contratei os serviços do escritório Dario & Alves desde que assinei a carteira da minha primeira colaboradora doméstica em 02/2006, e estou com eles até hoje. O profissionalismo e agilidade no atendimento facilitam muito meu dia a dia.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">Aline Marins</p>
+            <p class="text-[11px] text-slateink-subtle">Produtora Cultural • Leblon, Rio de Janeiro</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full tabular-nums">Cliente desde 2008</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Conheci a Dario & Alves quando comecei a ter filhos e aumentei o número de funcionários da casa, em 2008. Nunca mais tive que quebrar a cabeça para calcular salários, férias, décimo-terceiro ou demissão. Foi um grande alívio.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">Paula Lacê</p>
+            <p class="text-[11px] text-slateink-subtle">Jornalista • Jardim Botânico, Rio de Janeiro</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full tabular-nums">Cliente desde 2009</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Entrei em contato em abril de 2009 para esclarecer dúvidas, pois eu mesma cuidava da documentação. Percebi que seria mais seguro contratar a Dario & Alves. Desde então cuidam de tudo pra mim e me orientam sempre que preciso.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">Simonne Almeida</p>
+            <p class="text-[11px] text-slateink-subtle">Médica • Rio das Ostras, RJ</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full tabular-nums">Cliente desde 2014</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Conheci o escritório em 2014 através da indicação de amigos que já trabalhavam com a Dario & Alves há anos. Resolvem todas as minhas demandas de forma ágil e transparente. De fato, entregam o que prometem. Recomendo.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">José Roberto Quaresma</p>
+            <p class="text-[11px] text-slateink-subtle">Empresário • Copacabana, Rio de Janeiro</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full">Domésticas & Empresa</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Fui indicada por uma amiga a procurar o escritório Dario & Alves. Atualmente eles cuidam das minhas domésticas e da minha empresa. A eficiência no atendimento e a agilidade nas respostas são os principais diferenciais.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">Clíssia Castricini</p>
+            <p class="text-[11px] text-slateink-subtle">Empresária • Rio Bonito, RJ</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="p-7 rounded-2xl bg-paper border border-brand/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 bg-gold-50 border border-gold/30 px-2.5 py-1 rounded-full tabular-nums">Cliente desde 2017</span>
+            <p class="text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65]">
+              “Depois do nascimento do meu primeiro filho em 2017, resolvi delegar a gestão das minhas domésticas para o escritório Dario & Alves. Agora, além de não me preocupar mais com essas rotinas, tenho certeza de que tudo é feito corretamente.”
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-brand/10">
+            <p class="text-xs font-bold text-brand">Marina Marquisepe</p>
+            <p class="text-[11px] text-slateink-subtle">Gerente de Contas • Santo Amaro, São Paulo</p>
+          </footer>
+        </blockquote>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DÚVIDAS FREQUENTES (COMPLETE 18-ITEM FAQ FROM ORIGINAL BRIEF) -->
+  <section id="faq" class="py-20 lg:py-28 bg-paper border-t border-brand/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center space-y-3 mb-10">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Transparência Total</span>
+        <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+          Dúvidas frequentes.
+        </h2>
+        <p class="text-xs sm:text-sm text-slateink-muted max-w-lg mx-auto">
+          Pesquise palavras-chave ou consulte abaixo todas as respostas sobre o funcionamento da nossa assessoria.
+        </p>
+
+        <div class="max-w-md mx-auto pt-3 relative">
+          <input
+            type="search"
+            id="faq-search"
+            placeholder="Buscar por tema (ex: carteira, procuração, valores, cancelar)..."
+            class="w-full px-5 py-3 text-xs sm:text-sm bg-white border border-brand/15 rounded-full shadow-hairline focus:border-brand transition"
+          />
+        </div>
+      </div>
+
+      <div id="faq-list" class="space-y-2.5"></div>
+      <div id="faq-empty" class="hidden text-center py-10 text-xs sm:text-sm text-slateink-muted">
+        Nenhuma resposta encontrada para este termo. Tente buscar por "eSocial", "férias" ou "contrato".
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTATO & UNIDADES (RJ & SP) -->
+  <section id="contato" class="py-20 lg:py-28 bg-white border-t border-brand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+        <!-- Left Form Card -->
+        <div class="lg:col-span-7 bg-paper rounded-3xl border border-brand/12 p-6 sm:p-10 shadow-card">
+          <div class="space-y-2 mb-7">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Quanto Custa • Consultar Preços</span>
+            <h2 class="font-display text-3xl sm:text-[44px] font-normal text-brand leading-[1.05]">
+              Fale agora com um especialista.
+            </h2>
+            <p class="text-xs sm:text-sm text-slateink-muted">
+              Preencha os dados abaixo para consultar nossos preços mensais ou solicitar orçamento para um procedimento específico.
+            </p>
+          </div>
+
+          <form id="quote-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nome" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-1.5">Nome Completo *</label>
+                <input type="text" id="nome" required placeholder="Ex: Ana Beatriz Souza" class="w-full px-4 py-3 text-sm bg-white border border-brand/15 rounded-xl focus:border-brand transition" />
+              </div>
+              <div>
+                <label for="telefone" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-1.5">Telefone / WhatsApp *</label>
+                <input type="tel" id="telefone" required maxlength="15" placeholder="(21) 99999-9999" class="tabular-nums w-full px-4 py-3 text-sm bg-white border border-brand/15 rounded-xl focus:border-brand transition" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-1.5">E-mail *</label>
+                <input type="email" id="email" required placeholder="seu@email.com.br" class="w-full px-4 py-3 text-sm bg-white border border-brand/15 rounded-xl focus:border-brand transition" />
+              </div>
+              <div>
+                <label for="modalidade" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-1.5">Modalidade Desejada</label>
+                <select id="modalidade" class="w-full px-4 py-3 text-sm bg-white border border-brand/15 rounded-xl focus:border-brand transition">
+                  <option value="Assessoria Mensal Completa">Assessoria Mensal Completa</option>
+                  <option value="Serviço Pontual / Avulso">Serviço Pontual / Avulso</option>
+                  <option value="Serviço Pontual / Regularização">Regularização / Retroativo</option>
+                  <option value="Parceria para Contadores / Advogados">Parceria (Contadores e Advogados)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensagem" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-brand mb-1.5">Como podemos ajudar?</label>
+              <textarea id="mensagem" rows="3" placeholder="Informe quantidade de colaboradores ou o procedimento pontual que deseja orçar..." class="w-full px-4 py-3 text-sm bg-white border border-brand/15 rounded-xl focus:border-brand transition"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="btn-tactile flex-1 py-3.5 px-6 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand hover:bg-brand-700 shadow-pill cursor-pointer">
+                Solicitar Proposta Agora
+              </button>
+              <button type="button" onclick="sendToWhatsApp()" class="btn-tactile py-3.5 px-6 rounded-full text-xs sm:text-sm font-semibold text-brand bg-white hover:bg-brand-50 border border-brand/20 cursor-pointer">
+                Atendimento via WhatsApp ↗
+              </button>
+            </div>
+
+            <!-- Instant Protocol Confirmation -->
+            <div id="form-feedback" class="hidden p-5 rounded-2xl bg-white border border-gold/40 text-xs text-brand space-y-3 shadow-hairline">
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Solicitação pronta para envio prioritário</span>
+                <span id="protocol-code" class="font-mono text-[11px] bg-gold-50 text-gold-700 px-2.5 py-0.5 rounded border border-gold/30 tabular-nums"></span>
+              </div>
+              <p class="text-slateink-muted leading-relaxed">
+                Para atendimento imediato por um dos nossos analistas, envie o protocolo gerado diretamente no WhatsApp ou copie o resumo abaixo:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="sendToWhatsApp()" class="btn-tactile px-4 py-2 rounded-full bg-brand text-white font-semibold cursor-pointer">Concluir no WhatsApp ↗</button>
+                <button type="button" id="copy-summary-btn" onclick="copyFormSummary()" class="btn-tactile px-4 py-2 rounded-full bg-paper border border-brand/15 text-brand font-semibold cursor-pointer">Copiar resumo</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Offices & Direct Channels -->
+        <div id="unidades" class="lg:col-span-5 space-y-5">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Onde Estamos</span>
+            <h3 class="font-display text-3xl sm:text-4xl text-brand leading-tight">Nossas unidades</h3>
+            <p class="text-xs text-slateink-muted">Atendimento online para todo o Brasil e presencial mediante agendamento:</p>
+          </div>
+
+          <div class="rounded-2xl bg-paper border border-brand/12 divide-y divide-brand/10">
+            <div class="p-5 space-y-1">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-brand">Rio de Janeiro – Botafogo</h4>
+                <a href="https://www.google.com/maps/search/?api=1&query=Praia+de+Botafogo+501+Botafogo+Rio+de+Janeiro+RJ" target="_blank" rel="noopener" class="text-[11px] font-semibold text-gold-600 hover:underline">Mapa ↗</a>
+              </div>
+              <p class="text-xs text-slateink-muted leading-relaxed">
+                Centro Empresarial Mourisco — Praia de Botafogo, 501, 1º Andar, Torre Pão de Açúcar • CEP <span class="tabular-nums">22250-040</span>
+              </p>
+            </div>
+
+            <div class="p-5 space-y-1">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-brand">São Paulo – Vila Olímpia</h4>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av+Presidente+Juscelino+Kubitschek+2041+Vila+Olimpia+Sao+Paulo+SP" target="_blank" rel="noopener" class="text-[11px] font-semibold text-gold-600 hover:underline">Mapa ↗</a>
+              </div>
+              <p class="text-xs text-slateink-muted leading-relaxed">
+                Complexo JK — Av. Pres. Juscelino Kubitschek, 2041, Torre B, 5º Andar • CEP <span class="tabular-nums">04543-011</span>
+              </p>
+            </div>
+
+            <div class="p-5 space-y-1">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-brand">Rio Bonito – Centro</h4>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av+Sete+de+Maio+349+Centro+Rio+Bonito+RJ+28800-000" target="_blank" rel="noopener" class="text-[11px] font-semibold text-gold-600 hover:underline">Mapa ↗</a>
+              </div>
+              <p class="text-xs text-slateink-muted leading-relaxed">
+                Av. Sete de Maio, 349 - Lj 03 - Centro, Rio Bonito - RJ • CEP <span class="tabular-nums">28800-000</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Direct Contact Ledger in Brand Navy -->
+          <div class="p-6 rounded-2xl bg-navy-grid text-white border border-brand-800 space-y-3 text-xs tabular-nums">
+            <div class="flex items-center justify-between">
+              <span class="text-brand-200">Telefone Fixo</span>
+              <a href="tel:+552127341580" class="font-bold text-white hover:text-gold-400 transition">(21) 2734-1580</a>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-brand-200">WhatsApp Especialistas</span>
+              <a href="https://wa.me/5521971132183" target="_blank" rel="noopener" class="font-bold text-gold-400 hover:underline">(21) 97113-2183</a>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/12">
+              <span class="text-brand-200">E-mail Direto</span>
+              <a href="mailto:moyses@darioalves.com.br" class="font-semibold text-white hover:text-gold-400 transition">moyses@darioalves.com.br</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER IN BRAND NAVY WITH OFFICIAL LOGO -->
+  <footer class="bg-brand-950 text-brand-100/85 border-t border-gold/25 py-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-md overflow-hidden flex items-center justify-center shrink-0">
+            <img
+              src="images.svg"
+              alt="Logo Dario & Alves"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-white">Dario & Alves • Doméstica Contábil</p>
+            <p class="text-[11px] text-gold-400 uppercase tracking-[0.14em]">Recursos Humanos & Contabilidade • Desde 1975</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs">
+          <a href="https://instagram.com/darioalves_contabil" target="_blank" rel="noopener" class="hover:text-gold-400 transition">@darioalves_contabil</a>
+          <a href="https://facebook.com/domesticacontabil" target="_blank" rel="noopener" class="hover:text-gold-400 transition">/domesticacontabil</a>
+          <button type="button" onclick="togglePrivacyModal(true)" class="underline hover:text-gold-400 cursor-pointer">Política de Privacidade & LGPD</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-brand-200/75">
+        <p class="tabular-nums">© 2026 Contador — Gestão de empregados domésticos • Dario Alves Contabilidade Ltda • CNPJ 05.923.550/0001-04.</p>
+        <p>*Orientação trabalhista preventiva para rotinas do dia a dia (não contempla serviços advocatícios contenciosos).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP QUICK-ACTION BUTTON -->
+  <a
+    href="https://wa.me/5521971132183?text=Ol%C3%A1!%20Vim%20pelo%20site%20Dom%C3%A9stica%20Cont%C3%A1bil%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar agora no WhatsApp"
+    class="btn-tactile fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-brand text-white border border-gold-400/45 shadow-float hover:bg-brand-700"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span class="text-xs font-bold">Falar no WhatsApp</span>
+  </a>
+
+  <!-- MODAL LGPD -->
+  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" class="hidden fixed inset-0 z-50 bg-brand-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-float border border-brand/15 space-y-4">
+      <div class="flex items-center justify-between border-b border-brand/10 pb-3">
+        <h3 id="privacy-title" class="font-display text-2xl text-brand">Política de Privacidade e Segurança (LGPD)</h3>
+        <button type="button" onclick="togglePrivacyModal(false)" class="w-8 h-8 rounded-full bg-paper hover:bg-brand-50 text-brand flex items-center justify-center text-xs font-bold cursor-pointer" aria-label="Fechar janela">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slateink-muted leading-relaxed">
+        A <strong class="text-brand">Dario Alves Contabilidade Ltda (CNPJ 05.923.550/0001-04)</strong> adota rigorosos padrões de confidencialidade e proteção de dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+      </p>
+      <p class="text-xs sm:text-sm text-slateink-muted leading-relaxed">
+        Não solicitamos sua senha pessoal GOV.BR: o acesso técnico ao portal do eSocial Doméstico é feito por meio do certificado digital próprio da Dario Alves Contabilidade Ltda, mediante procuração eletrônica revogável a qualquer momento pelo empregador.
+      </p>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="togglePrivacyModal(false)" class="btn-tactile px-5 py-2.5 rounded-full bg-brand text-white text-xs font-semibold cursor-pointer">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Navigation
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Service Modality Tabs
+    function switchServiceTab(tab) {
+      const tMensal = document.getElementById('tab-mensal');
+      const tPontual = document.getElementById('tab-pontual');
+      const pMensal = document.getElementById('panel-mensal');
+      const pPontual = document.getElementById('panel-pontual');
+
+      const activeClasses = 'btn-tactile px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand text-white shadow-pill cursor-pointer';
+      const inactiveClasses = 'btn-tactile px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slateink-muted hover:text-brand cursor-pointer';
+
+      if (tab === 'mensal') {
+        tMensal.className = activeClasses;
+        tMensal.setAttribute('aria-selected', 'true');
+        tPontual.className = inactiveClasses;
+        tPontual.setAttribute('aria-selected', 'false');
+        pMensal.classList.remove('hidden');
+        pPontual.classList.add('hidden');
+      } else {
+        tPontual.className = activeClasses;
+        tPontual.setAttribute('aria-selected', 'true');
+        tMensal.className = inactiveClasses;
+        tMensal.setAttribute('aria-selected', 'false');
+        pPontual.classList.remove('hidden');
+        pMensal.classList.add('hidden');
+      }
+    }
+
+    function selectModalidade(val) {
+      const el = document.getElementById('modalidade');
+      if (el) el.value = val;
+    }
+
+    // Complete FAQ Database from Original Document
+    const faqData = [
+      {
+        q: "Como faço o envio das informações para gestão da minha doméstica?",
+        a: "Os documentos e informações serão enviados diretamente por e-mail e WhatsApp, sendo recepcionados diretamente por um dos nossos analistas que irão acompanhá-lo desde o início."
+      },
+      {
+        q: "Devo preencher alguma informação online ou alimentar algum sistema?",
+        a: "Não. Ao contratar nossa assessoria mensal, você não precisará alimentar nenhum sistema nem efetuar qualquer tipo de lançamento online. Faremos a gestão completa das rotinas no eSocial e enviaremos tudo pronto para você imprimir, efetuar os pagamentos e coletar as assinaturas nos recibos."
+      },
+      {
+        q: "Como receberei a documentação mensal da minha doméstica?",
+        a: "Toda remessa de documentos e orientações é feita via e-mail e documentada por escrito. Informações complementares são prestadas por telefone diretamente com nossos analistas e, quando solicitado, também por WhatsApp e Portal do Cliente."
+      },
+      {
+        q: "Como serão feitas as anotações na carteira de trabalho da minha doméstica?",
+        a: "A Carteira de Trabalho agora é totalmente digital (CTPS Digital), alimentada automaticamente a partir do cadastro no eSocial. Caso ainda deseje anotar a carteira física, enviamos as informações em formato de etiqueta para impressão ou transcrição."
+      },
+      {
+        q: "Além do valor mensal da assessoria, é cobrado mais algum valor (13º ou férias)?",
+        a: "Não. O valor da nossa assessoria mensal inclui o cumprimento de todas as obrigações mensais e anuais na gestão da sua empregada doméstica, sem nenhuma cobrança adicional."
+      },
+      {
+        q: "Como funciona o atendimento?",
+        a: "Nosso atendimento é online para todo o Brasil via WhatsApp, telefone, e-mail ou videochamada. O atendimento presencial está disponível em nossos escritórios no Rio de Janeiro (Botafogo e Rio Bonito) e em São Paulo (Vila Olímpia), mediante agendamento prévio."
+      },
+      {
+        q: "O que está contemplado pela consultoria jurídica oferecida?",
+        a: "Inclui o esclarecimento de dúvidas pontuais e orientações preventivas para situações vivenciadas no dia a dia entre empregadores e empregados domésticos. Esta consultoria não contempla serviços advocatícios contenciosos."
+      },
+      {
+        q: "Como é feito o acesso pelo escritório ao portal do eSocial Doméstico?",
+        a: "Por segurança, o acesso ao portal do eSocial Doméstico é feito através do certificado digital próprio da Dario Alves Contabilidade Ltda, após outorga de procuração eletrônica pelo cliente (procedimento simples e revogável a qualquer momento). O cliente mantém acesso integral via senha GOV.BR."
+      },
+      {
+        q: "Qual a garantia oferecida e posso cancelar a assessoria a qualquer momento?",
+        a: "Garantimos contratualmente a correção dos serviços prestados e nos responsabilizamos por eventuais juros ou multas gerados por erro ou atraso da nossa parte. Não há fidelidade nem multa de cancelamento."
+      },
+      {
+        q: "Posso contratar a assessoria para outra pessoa da qual sou responsável?",
+        a: "Sim. Atendemos diretamente o empregador ou seu responsável legal (procuradores, tutores, curadores, parentes consanguíneos ou cônjuges), mantendo contato exclusivo com o empregador."
+      },
+      {
+        q: "Tenho um empregado doméstico irregular, como vocês podem me ajudar?",
+        a: "Fazemos o levantamento e correção de todas as pendências no eSocial Doméstico: assinatura ou atualização retroativa da carteira, folhas de pagamento e guias DAE atrasadas, complementos salariais abaixo do piso e regularização de férias."
+      },
+      {
+        q: "Quero contratar a assessoria Doméstica Contábil! O que devo fazer?",
+        a: "Entre em contato conosco pelo formulário abaixo ou WhatsApp. Em poucos minutos um especialista esclarece suas dúvidas, coleta os dados iniciais e envia o contrato por e-mail para assinatura digital em apenas um clique."
+      }
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    const faqSearch = document.getElementById('faq-search');
+    const faqEmpty = document.getElementById('faq-empty');
+
+    function renderFaqs(filter = '') {
+      const query = filter.trim().toLowerCase();
+      const filtered = faqData.filter(item =>
+        item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query)
+      );
+
+      faqList.innerHTML = '';
+      faqEmpty.classList.toggle('hidden', filtered.length > 0);
+
+      filtered.forEach((item, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'rounded-2xl bg-white border border-brand/12 overflow-hidden transition-colors hover:border-brand/30';
+        const isOpen = idx === 0;
+
+        wrapper.innerHTML = `
+          <button type="button" aria-expanded="${isOpen}" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-bold text-brand cursor-pointer">
+            <span>${item.q}</span>
+            <span class="w-6 h-6 rounded-full bg-brand-50 text-brand flex items-center justify-center text-sm shrink-0">${isOpen ? '−' : '+'}</span>
+          </button>
+          <div class="${isOpen ? '' : 'hidden'} px-6 pb-5 text-xs sm:text-[13.5px] text-slateink-muted leading-[1.65] border-t border-brand/10 pt-3.5">
+            ${item.a}
+          </div>
+        `;
+
+        const btn = wrapper.querySelector('button');
+        const content = wrapper.querySelectorAll('div')[0];
+        const indicator = btn.querySelectorAll('span')[1];
+
+        btn.addEventListener('click', () => {
+          const currentlyHidden = content.classList.contains('hidden');
+          content.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(currentlyHidden));
+          indicator.textContent = currentlyHidden ? '−' : '+';
+        });
+
+        faqList.appendChild(wrapper);
+      });
+    }
+
+    faqSearch.addEventListener('input', e => renderFaqs(e.target.value));
+    renderFaqs();
+
+    // eSocial Cost Simulator
+    const simSalario = document.getElementById('sim-salario');
+    const simSlider = document.getElementById('sim-slider');
+
+    function brl(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function calcProgressiveInss(sal) {
+      const brackets = [
+        { cap: 1621.00, rate: 0.075 },
+        { cap: 2902.84, rate: 0.09 },
+        { cap: 4354.27, rate: 0.12 },
+        { cap: 8475.55, rate: 0.14 }
+      ];
+      const taxable = Math.min(sal, 8475.55);
+      let prevCap = 0;
+      let total = 0;
+      for (const b of brackets) {
+        if (taxable > prevCap) {
+          total += (Math.min(taxable, b.cap) - prevCap) * b.rate;
+          prevCap = b.cap;
+        }
+      }
+      return total;
+    }
+
+    function updateSim(source) {
+      let sal = Math.max(0, parseFloat(simSalario.value) || 0);
+      if (source === 'slider') {
+        sal = parseFloat(simSlider.value) || 1804;
+        simSalario.value = sal;
+      } else if (simSlider) {
+        simSlider.value = Math.min(10000, Math.max(1621, sal));
+      }
+
+      const inssPat = sal * 0.08;
+      const fgts = sal * 0.08;
+      const multa = sal * 0.032;
+      const gilrat = sal * 0.008;
+      const totalPat = inssPat + fgts + multa + gilrat;
+      const provisaoCompleta = ((sal / 12) + ((sal / 3 + sal) / 12)) * 1.20;
+
+      document.getElementById('sim-inss-patronal').textContent = brl(inssPat);
+      document.getElementById('sim-fgts').textContent = brl(fgts);
+      document.getElementById('sim-fgts-multa').textContent = brl(multa);
+      document.getElementById('sim-gilrat').textContent = brl(gilrat);
+      document.getElementById('sim-total-patronal').textContent = brl(totalPat);
+      document.getElementById('sim-custo-mensal-total').textContent = brl(sal + totalPat);
+      document.getElementById('sim-inss-empregado').textContent = brl(calcProgressiveInss(sal));
+      document.getElementById('sim-provisao-anual').textContent = `${brl(provisaoCompleta)} / mês`;
+    }
+
+    function setSimSalary(val) {
+      simSalario.value = val;
+      updateSim('input');
+    }
+
+    function sendSimulationToWhatsApp() {
+      const sal = Math.max(0, parseFloat(simSalario.value) || 0);
+      const provisao = ((sal / 12) + ((sal / 3 + sal) / 12)) * 1.20;
+      const msg = encodeURIComponent(
+        `Olá! Fiz uma simulação no site da *Doméstica Contábil (Dario & Alves)*:\n• Salário bruto base: ${brl(sal)}\n• Encargos DAE (20%): ${brl(sal * 0.20)}\n• Desembolso mensal (Salário + DAE): ${brl(sal * 1.20)}\n• Provisão 13º + Férias c/ encargos: ${brl(provisao)}/mês\n\nGostaria de consultar os honorários da assessoria.`
+      );
+      window.open(`https://wa.me/5521971132183?text=${msg}`, '_blank', 'noopener');
+    }
+
+    simSalario.addEventListener('input', () => updateSim('input'));
+    simSlider.addEventListener('input', () => updateSim('slider'));
+    updateSim('input');
+
+    // Phone Input Mask
+    const telInput = document.getElementById('telefone');
+    telInput.addEventListener('input', e => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2, digits.length - 4)}-${digits.slice(-4)}`;
+      } else if (digits.length > 2) {
+        e.target.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      } else if (digits.length > 0) {
+        e.target.value = `(${digits}`;
+      }
+    });
+
+    // Form Submission & Protocol Generation
+    let lastSummary = '';
+    document.getElementById('quote-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const tel = telInput.value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mod = document.getElementById('modalidade').value;
+      const msg = document.getElementById('mensagem').value.trim();
+      const code = `DA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('protocol-code').textContent = code;
+      lastSummary = `Protocolo: ${code}\nNome: ${nome}\nTelefone: ${tel}\nE-mail: ${email}\nModalidade: ${mod}\nMensagem: ${msg || '-'}`;
+      document.getElementById('form-feedback').classList.remove('hidden');
+    });
+
+    function copyFormSummary() {
+      if (!lastSummary) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const btn = document.getElementById('copy-summary-btn');
+      btn.textContent = 'Resumo copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar resumo'; }, 2000);
+    }
+
+    function sendToWhatsApp() {
+      const nome = document.getElementById('nome').value.trim() || 'Visitante';
+      const mod = document.getElementById('modalidade').value;
+      const msg = document.getElementById('mensagem').value.trim();
+      const code = document.getElementById('protocol-code').textContent;
+      const protocolLine = code ? `\n• Protocolo: ${code}` : '';
+      const text = encodeURIComponent(
+        `Olá! Sou *${nome}* e solicito atendimento pelo site *Doméstica Contábil (Dario & Alves)*.${protocolLine}\n• Modalidade: ${mod}` + (msg ? `\n• Detalhes: ${msg}` : '')
+      );
+      window.open(`https://wa.me/5521971132183?text=${text}`, '_blank', 'noopener');
+    }
+
+    function togglePrivacyModal(show) {
+      document.getElementById('privacy-modal').classList.toggle('hidden', !show);
+    }
+
+    // 3D Elliptical Orbit Animation (Continuous Delta-Time Loop)
+    (function initHeroOrbit() {
+      const stage = document.getElementById('hero-orbit-stage');
+      const cards = Array.from(document.querySelectorAll('.orbit-card'));
+      if (!stage || cards.length === 0) return;
+
+      const NORMAL_SPEED = 0.36;
+      const HOVER_SPEED = 0.07;
+
+      let baseAngle = 0.42;
+      let currentSpeed = NORMAL_SPEED;
+      let targetSpeed = NORMAL_SPEED;
+      let lastTime = performance.now();
+      const total = cards.length;
+
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', () => { targetSpeed = HOVER_SPEED; });
+        card.addEventListener('mouseleave', () => { targetSpeed = NORMAL_SPEED; });
+      });
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+        baseAngle = (baseAngle + currentSpeed * dt) % (Math.PI * 2);
+
+        const stageWidth = stage.clientWidth || window.innerWidth;
+        const isCompact = stageWidth < 640;
+        const rx = isCompact ? Math.min(120, stageWidth * 0.27) : Math.min(242, stageWidth * 0.29);
+        const ry = isCompact ? 32 : 46;
+        const rz = isCompact ? 105 : 160;
+        const tilt = isCompact ? 12 : 24;
+
+        cards.forEach((card, idx) => {
+          const theta = baseAngle + (idx * (Math.PI * 2)) / total;
+          const cos = Math.cos(theta);
+          const sin = Math.sin(theta);
+
+          const x = cos * rx;
+          const z = sin * rz;
+          const y = sin * ry - cos * tilt;
+
+          const depth = (sin + 1) * 0.5;
+          const scale = 0.78 + depth * 0.25;
+          const rotY = cos * 34;
+          const rotZ = -4 + sin * 1.8;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+
+          if (sin >= 0) {
+            card.style.zIndex = String(Math.round(28 + depth * 12));
+            card.style.opacity = (0.92 + depth * 0.08).toFixed(2);
+            card.style.filter = 'blur(0px)';
+          } else {
+            card.style.zIndex = String(Math.round(6 + depth * 10));
+            card.style.opacity = (0.30 + depth * 0.50).toFixed(2);
+            const blurPx = ((0.5 - depth) * 2.4).toFixed(1);
+            card.style.filter = `blur(${blurPx}px)`;
+          }
+        });
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>
