@@ -171,6 +171,83 @@
       background-size: 100% 100%, 40px 40px, 40px 40px;
     }
 
+    /* Vertical 3D Perspective Showcase (LC 150/2015 Categories) */
+    .cat-showcase-bg {
+      background-color: #071326;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 50% 50%, rgba(20, 53, 107, 0.55) 0%, rgba(7, 19, 38, 0.96) 72%),
+        radial-gradient(circle at 82% 18%, rgba(169, 124, 37, 0.12), transparent 42%);
+    }
+    .cat-wheel-stage {
+      perspective: 1050px;
+      perspective-origin: 50% 50%;
+    }
+    .cat-wheel-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(86vw, 410px);
+      height: 245px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 520ms ease,
+        filter 520ms ease,
+        box-shadow 520ms ease,
+        border-color 400ms ease;
+    }
+    @media (max-width: 640px) {
+      .cat-wheel-card {
+        width: min(82vw, 308px);
+        height: 184px;
+      }
+    }
+    .cat-fade-swap {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .cat-fade-swap.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Infinite 3-Row Marquee Carousel (Sob Medida Para Sua Família) */
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .family-marquee-shell {
+      background-color: #061123;
+      background-image:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(169, 124, 37, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(14, 42, 86, 0.65) 0%, transparent 75%);
+    }
+    .family-marquee-viewport {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    }
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .marquee-row--left {
+      animation: marqueeLeft 42s linear infinite;
+    }
+    .marquee-row--right {
+      animation: marqueeRight 46s linear infinite;
+    }
+    .marquee-row--slow {
+      animation: marqueeLeft 52s linear infinite;
+    }
+    .marquee-row:hover {
+      animation-play-state: paused;
+    }
+
     /* Custom Range Slider in Brand Navy & Gold */
     input[type="range"].editorial-slider {
       -webkit-appearance: none;
@@ -307,22 +384,22 @@
   <!-- EDITORIAL NAVIGATION BAR WITH OFFICIAL LOGO -->
   <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-brand/[0.09] shadow-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-[80px]">
+      <div class="flex items-center justify-between h-[80px] gap-3">
 
         <!-- Brand Identity (Official Circular Logo + Title) -->
-        <a href="#" class="flex items-center gap-3.5 group">
-          <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-pill ring-1 ring-brand/15 group-hover:ring-gold transition-all shrink-0 overflow-hidden flex items-center justify-center">
+        <a href="#" class="flex items-center gap-3 sm:gap-3.5 group min-w-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-pill ring-1 ring-brand/15 group-hover:ring-gold transition-all shrink-0 overflow-hidden flex items-center justify-center">
             <img
               src="images.svg"
               alt="Logo Dario & Alves"
               class="w-full h-full object-contain rounded-full"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <svg class="hidden w-full h-full" aria-label="Dario & Alves"><use href="#dario-alves-emblem"/></svg>
+            <svg viewBox="0 0 240 240" class="hidden w-full h-full" aria-label="Dario & Alves"><use href="#dario-alves-emblem"/></svg>
           </div>
-          <div class="leading-none">
-            <span class="block text-[16px] font-bold tracking-[-0.015em] text-brand">Doméstica Contábil</span>
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.15em] text-gold-600 mt-1">Dario & Alves • Recursos Humanos</span>
+          <div class="leading-none min-w-0">
+            <span class="block text-[15px] sm:text-[16px] font-bold tracking-[-0.015em] text-brand truncate">Doméstica Contábil</span>
+            <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-gold-600 mt-1 truncate">Dario & Alves • Recursos Humanos</span>
           </div>
         </a>
 
@@ -588,7 +665,7 @@
                     class="w-full h-full object-contain rounded-full"
                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                   />
-                  <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+                  <svg viewBox="0 0 240 240" class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
                 </div>
                 <div>
                   <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">Nossa Filosofia</span>
@@ -679,7 +756,7 @@
                     class="w-full h-full object-contain rounded-full"
                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                   />
-                  <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+                  <svg viewBox="0 0 240 240" class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
                 </div>
               </div>
 
@@ -754,48 +831,21 @@
           </a>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand/10">
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">01</span>
-            <h4 class="font-bold text-brand text-sm">Admissão e regularização de vínculos</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Contrato de trabalho personalizado, cadastro no eSocial e instruções para CTPS Digital.</p>
+        <!-- 3-Row Infinite Scroll Marquee Showcase -->
+        <div class="family-marquee-shell relative py-8 sm:py-10 overflow-hidden select-none">
+          <!-- Side Vignette Overlays -->
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#061123] to-transparent z-10"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#061123] to-transparent z-10"></div>
+
+          <div id="family-marquee-rows" class="family-marquee-viewport space-y-3.5 sm:space-y-4">
+            <!-- 3 infinite rows injected via JavaScript -->
           </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">02</span>
-            <h4 class="font-bold text-brand text-sm">Geração mensal do eSocial</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Fechamento da folha mensal, emissão da guia única DAE e recibos de salário prontos.</p>
-          </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">03</span>
-            <h4 class="font-bold text-brand text-sm">Processamento de férias e 13º Salário</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Controle de períodos aquisitivos, avisos prévios, recibos e processamento das parcelas do 13º.</p>
-          </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">04</span>
-            <h4 class="font-bold text-brand text-sm">Cálculo mensal do vale-transporte</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Apuração exata por dias úteis, aplicação do desconto legal de 6% e envio de recibos.</p>
-          </div>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-brand/10 divide-y sm:divide-y-0 sm:divide-x divide-brand/10">
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">05</span>
-            <h4 class="font-bold text-brand text-sm">Controle de jornada e horas extras</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Folha de ponto mensal, cálculo de horas extras, adicional noturno e demais adicionais.</p>
-          </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">06</span>
-            <h4 class="font-bold text-brand text-sm">Salário-maternidade e benefícios</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Gestão completa de afastamentos previdenciários, auxílio-doença e licença-maternidade.</p>
-          </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">07</span>
-            <h4 class="font-bold text-brand text-sm">Demissão e rescisão</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Cálculo rescisório detalhado, termo de quitação, baixa na CTPS Digital e guias de FGTS.</p>
-          </div>
-          <div class="p-6 sm:p-7 space-y-2.5 hover:bg-brand-50/40 transition-colors">
-            <span class="block text-[11px] font-mono font-bold text-gold-600 tabular-nums">08</span>
-            <h4 class="font-bold text-brand text-sm">Orientações e retroativos</h4>
-            <p class="text-xs text-slateink-muted leading-relaxed">Esclarecimento permanente de dúvidas no dia a dia e processamento de competências retroativas.</p>
+
+          <div class="mt-6 px-6 sm:px-10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-brand-200/75">
+            <span>Passe o cursor sobre qualquer cartão para pausar a leitura.</span>
+            <a href="#contato" onclick="selectModalidade('Assessoria Mensal Completa')" class="font-semibold text-gold-400 hover:text-gold-200 transition">
+              Tudo incluso na mensalidade • Solicitar proposta ↗
+            </a>
           </div>
         </div>
       </div>
@@ -890,73 +940,105 @@
     </div>
   </section>
 
-  <!-- CATEGORIAS ATENDIDAS (LC 150/2015) -->
-  <section id="categorias" class="py-20 lg:py-28 bg-white border-t border-brand/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- CATEGORIAS ATENDIDAS (LC 150/2015) — VERTICAL 3D PERSPECTIVE SHOWCASE -->
+  <section id="categorias" class="cat-showcase-bg relative py-20 lg:py-28 text-white border-t border-gold/25 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-        <div class="max-w-2xl space-y-3">
+      <!-- Editorial Top Metadata Bar -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-6">
+        <div class="space-y-3 max-w-2xl">
           <div class="flex items-center gap-3">
-            <span class="w-7 h-0.5 bg-gold"></span>
-            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">Lei Complementar 150/2015</span>
+            <span class="w-7 h-0.5 bg-gold-400"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">Lei Complementar 150/2015 • Categorias</span>
           </div>
-          <h2 class="font-display text-4xl sm:text-[52px] font-normal text-brand leading-[1.03] tracking-[-0.02em]">
+          <h2 class="font-display text-4xl sm:text-[52px] font-normal text-white leading-[1.03] tracking-[-0.02em]">
             Solução perfeita para todos os colaboradores da sua família.
           </h2>
         </div>
-        <p class="text-xs sm:text-sm text-slateink-muted max-w-md leading-relaxed">
-          Enquadram-se maiores de 18 anos que prestam serviços contínuos e sem finalidade lucrativa no âmbito residencial por <strong class="text-brand font-semibold">mais de 2 dias por semana</strong>.
-        </p>
+
+        <div class="flex items-center justify-between md:justify-end gap-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-200/70">
+          <div class="leading-relaxed">
+            <span class="block text-white/90">Mais de 2 dias/sem</span>
+            <span class="block">Vínculo Residencial</span>
+          </div>
+          <span class="h-8 w-px bg-white/15" aria-hidden="true"></span>
+          <div class="text-right tabular-nums leading-relaxed">
+            <span class="block text-gold-400">EST. 1975</span>
+            <span class="block">08 Perfis</span>
+          </div>
+        </div>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Rotina do Lar</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Faxineiras, cozinheiras, arrumadeiras, lavadeiras e passadeiras</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Gestão de piso regional, vale-transporte e jornada integral ou parcial.</p>
-        </article>
+      <!-- 3-Column Editorial Stage (Left Info • Center 3D Vertical Stack • Right Details & Controls) -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Saúde & Assistência</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Cuidadoras de idosos, acompanhantes, fisioterapeutas e enfermeiras</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Controle preciso de escalas 12x36, adicional noturno e plantões residenciais.</p>
-        </article>
+        <!-- Left Editorial Index & Active Category Title -->
+        <div class="lg:col-span-3 order-2 lg:order-1 space-y-5 text-center lg:text-left">
+          <div id="cat-meta-left" class="cat-fade-swap space-y-4">
+            <div class="flex items-center justify-center lg:justify-start gap-3">
+              <span id="cat-active-num" class="font-display text-6xl sm:text-7xl leading-none text-white/90 tabular-nums tracking-tight">01</span>
+              <span class="text-[11px] font-mono text-brand-200/60 tabular-nums">/ 08</span>
+            </div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Cuidado Infantil</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Babás e acompanhantes</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Apuração de horas extras, viagens em acompanhamento familiar e pernoites.</p>
-        </article>
+            <div class="w-10 h-px bg-gold-400/70 mx-auto lg:mx-0"></div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Mobilidade</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Motorista particular</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Registro de jornada externa, intervalos intrajornada e deslocamentos.</p>
-        </article>
+            <div class="space-y-2">
+              <span id="cat-active-tag" class="block text-[10px] font-bold uppercase tracking-[0.22em] text-gold-400">Rotina do Lar</span>
+              <h3 id="cat-active-title" class="font-display text-3xl sm:text-[34px] leading-[1.06] text-white">
+                Faxineiras, cozinheiras e arrumadeiras
+              </h3>
+            </div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Propriedades & Jardins</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Caseiro, jardineiro, adestrador e cuidador de animais</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Cláusulas seguras de moradia no local de trabalho conforme a legislação.</p>
-        </article>
+            <p id="cat-active-roles" class="text-[11px] uppercase tracking-[0.16em] text-brand-200/75 leading-relaxed">
+              Faxineiras • Cozinheiras • Arrumadeiras • Lavadeiras • Passadeiras
+            </p>
+          </div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Náutica & Aviação</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Marinheiro e piloto de aeronaves</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Enquadramento técnico para embarcações e aeronaves de uso particular.</p>
-        </article>
+          <!-- Quick Navigation Controls -->
+          <div class="pt-2 flex items-center justify-center lg:justify-start gap-2.5">
+            <button type="button" id="cat-prev-btn" aria-label="Categoria anterior" class="btn-tactile w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 hover:border-gold-400/60 text-white flex items-center justify-center cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+            </button>
+            <button type="button" id="cat-next-btn" aria-label="Próxima categoria" class="btn-tactile w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 hover:border-gold-400/60 text-white flex items-center justify-center cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <span class="text-[10px] uppercase tracking-[0.16em] text-brand-200/55 pl-1 hidden sm:inline">Clique nos cards ou use as setas</span>
+          </div>
+        </div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Segurança Residencial</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Vigia</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Gestão de turnos noturnos, hora noturna reduzida e descansos semanais.</p>
-        </article>
+        <!-- Center 3D Vertical Perspective Drum -->
+        <div class="lg:col-span-6 order-1 lg:order-2 relative">
+          <div
+            id="cat-wheel-stage"
+            tabindex="0"
+            aria-label="Galeria interativa de categorias de empregados domésticos"
+            class="cat-wheel-stage relative h-[430px] sm:h-[540px] w-full flex items-center justify-center select-none touch-pan-y outline-none"
+          >
+            <!-- Subtle Ambient Spotlight behind center card -->
+            <div aria-hidden="true" class="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gold-400/[0.08] blur-3xl"></div>
+            <!-- Cards injected via JavaScript -->
+          </div>
+        </div>
 
-        <article class="group p-6 rounded-2xl bg-paper border border-brand/10 hover:bg-white hover:border-gold hover:shadow-card transition-all">
-          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-600">Administração do Lar</span>
-          <h3 class="font-bold text-brand text-[15px] mt-2 leading-snug">Secretária particular</h3>
-          <p class="text-xs text-slateink-subtle mt-2 leading-relaxed">Organização executiva da residência, compras e supervisão da rotina familiar.</p>
-        </article>
+        <!-- Right Editorial Micro-Copy & Vertical Indicator -->
+        <div class="lg:col-span-3 order-3 space-y-6 text-center lg:text-left">
+          <div id="cat-meta-right" class="cat-fade-swap lg:border-l lg:border-white/15 lg:pl-6 space-y-4">
+            <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-200/70">Gestão Dario &amp; Alves</span>
+            <p id="cat-active-desc" class="text-xs sm:text-sm text-brand-100/90 leading-[1.7]">
+              Gestão completa de piso regional, vale-transporte, folha de ponto e jornada integral ou parcial no eSocial Doméstico.
+            </p>
+            <div class="pt-1">
+              <a href="#contato" onclick="selectModalidade('Assessoria Mensal Completa')" class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-brand bg-gold-400 hover:bg-gold-200 shadow-pill">
+                <span>Regularizar este perfil</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Progress Dots -->
+          <div id="cat-dots" class="flex items-center justify-center lg:justify-start lg:pl-6 gap-2 pt-2" aria-label="Seleção rápida de categoria"></div>
+        </div>
+
       </div>
 
     </div>
@@ -1393,7 +1475,7 @@
               class="w-full h-full object-contain rounded-full"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <svg class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
+            <svg viewBox="0 0 240 240" class="hidden w-full h-full" aria-hidden="true"><use href="#dario-alves-emblem"/></svg>
           </div>
           <div>
             <p class="text-sm font-bold text-white">Dario & Alves • Doméstica Contábil</p>
@@ -1428,7 +1510,7 @@
   </a>
 
   <!-- MODAL LGPD -->
-  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" class="hidden fixed inset-0 z-50 bg-brand-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" class="hidden fixed inset-0 z-50 bg-brand-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-float border border-brand/15 space-y-4">
       <div class="flex items-center justify-between border-b border-brand/10 pb-3">
         <h3 id="privacy-title" class="font-display text-2xl text-brand">Política de Privacidade e Segurança (LGPD)</h3>
@@ -1713,6 +1795,438 @@
     function togglePrivacyModal(show) {
       document.getElementById('privacy-modal').classList.toggle('hidden', !show);
     }
+
+    // Vertical 3D Perspective Showcase for LC 150/2015 Categories
+    (function initCategoriesWheel() {
+      const stage = document.getElementById('cat-wheel-stage');
+      const dotsContainer = document.getElementById('cat-dots');
+      const prevBtn = document.getElementById('cat-prev-btn');
+      const nextBtn = document.getElementById('cat-next-btn');
+      const metaLeft = document.getElementById('cat-meta-left');
+      const metaRight = document.getElementById('cat-meta-right');
+      const elNum = document.getElementById('cat-active-num');
+      const elTag = document.getElementById('cat-active-tag');
+      const elTitle = document.getElementById('cat-active-title');
+      const elRoles = document.getElementById('cat-active-roles');
+      const elDesc = document.getElementById('cat-active-desc');
+
+      if (!stage) return;
+
+      const categories = [
+        {
+          num: '01',
+          tag: 'Rotina do Lar',
+          title: 'Faxineiras, cozinheiras e arrumadeiras',
+          roles: 'Faxineiras • Cozinheiras • Arrumadeiras • Lavadeiras • Passadeiras',
+          desc: 'Gestão completa de piso regional, vale-transporte, folha de ponto e jornada integral ou parcial no eSocial Doméstico.',
+          img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Rotina+do+Lar'
+        },
+        {
+          num: '02',
+          tag: 'Saúde & Assistência',
+          title: 'Cuidadoras de idosos e enfermeiras',
+          roles: 'Cuidadoras de Idosos • Acompanhantes • Fisioterapeutas • Enfermeiras',
+          desc: 'Controle preciso de escalas 12x36, adicional noturno, feriados trabalhados e plantões residenciais dentro da LC 150/2015.',
+          img: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Cuidadoras+e+Saude'
+        },
+        {
+          num: '03',
+          tag: 'Cuidado Infantil',
+          title: 'Babás e acompanhantes',
+          roles: 'Babás • Folguistas • Acompanhantes Infantis',
+          desc: 'Apuração transparente de horas extras, adicional de viagens em acompanhamento familiar, pernoites e intervalos.',
+          img: 'https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Babas+e+Acompanhantes'
+        },
+        {
+          num: '04',
+          tag: 'Mobilidade',
+          title: 'Motorista particular',
+          roles: 'Motorista Residencial • Condutor Executivo Familiar',
+          desc: 'Registro adequado de jornada externa, intervalos intrajornada, controle de horas extras e reembolsos operacionais.',
+          img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Motorista+Particular'
+        },
+        {
+          num: '05',
+          tag: 'Propriedades & Jardins',
+          title: 'Caseiro, jardineiro e pets',
+          roles: 'Caseiro • Jardineiro • Adestrador • Cuidador de Animais',
+          desc: 'Cláusulas seguras para moradia no local de trabalho, manutenção de sítios/residências e rotina trabalhista sem passivos.',
+          img: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Caseiro+e+Jardineiro'
+        },
+        {
+          num: '06',
+          tag: 'Náutica & Aviação',
+          title: 'Marinheiro e piloto de aeronaves',
+          roles: 'Marinheiro Particular • Comandante • Piloto de Aeronaves',
+          desc: 'Enquadramento trabalhista e previdenciário especializado para tripulações de embarcações e aeronaves de uso familiar.',
+          img: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Nautica+e+Aviacao'
+        },
+        {
+          num: '07',
+          tag: 'Segurança Residencial',
+          title: 'Vigia particular',
+          roles: 'Vigia Residencial • Monitoramento Doméstico',
+          desc: 'Gestão rigorosa de turnos noturnos, hora noturna reduzida, adicional noturno e descansos semanais remunerados.',
+          img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Seguranca+Residencial'
+        },
+        {
+          num: '08',
+          tag: 'Administração do Lar',
+          title: 'Secretária particular',
+          roles: 'Secretária Particular • Governanta • Gestão Residencial',
+          desc: 'Organização executiva da residência, compras, agendas e supervisão da equipe doméstica com total respaldo legal.',
+          img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x500/0E2A56/C89B3C?text=Secretaria+Particular'
+        }
+      ];
+
+      let activeIndex = 2; // Starts on 03 for immediate visual symmetry like the reference
+      let isPaused = false;
+      let touchStartY = 0;
+
+      // Build cards
+      const cardNodes = categories.map((cat, index) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'cat-wheel-card rounded-[22px] overflow-hidden border border-white/15 bg-brand-900 text-left cursor-pointer focus:outline-none';
+        el.setAttribute('aria-label', `${cat.num} — ${cat.title}`);
+        el.innerHTML = `
+          <img
+            src="${cat.img}"
+            alt="${cat.title}"
+            loading="lazy"
+            onerror="this.src='${cat.fallback}'"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-brand-950/10 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 pointer-events-none">
+            <div>
+              <span class="block text-[9px] font-bold uppercase tracking-[0.18em] text-gold-400">${cat.tag}</span>
+              <span class="block text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">${cat.title}</span>
+            </div>
+            <span class="text-[11px] font-mono font-bold text-white/75 tabular-nums">${cat.num}</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (activeIndex !== index) {
+            goTo(index);
+          }
+        });
+        stage.appendChild(el);
+        return el;
+      });
+
+      // Build dots
+      const dotNodes = categories.map((cat, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir para categoria ${cat.num}: ${cat.tag}`);
+        dot.className = 'h-1.5 rounded-full transition-all duration-300 cursor-pointer';
+        dot.addEventListener('click', () => goTo(index));
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function updateText(index) {
+        const cat = categories[index];
+        metaLeft.classList.add('is-swapping');
+        metaRight.classList.add('is-swapping');
+
+        setTimeout(() => {
+          elNum.textContent = cat.num;
+          elTag.textContent = cat.tag;
+          elTitle.textContent = cat.title;
+          elRoles.textContent = cat.roles;
+          elDesc.textContent = cat.desc;
+          metaLeft.classList.remove('is-swapping');
+          metaRight.classList.remove('is-swapping');
+        }, 140);
+      }
+
+      function layoutCards() {
+        const total = categories.length;
+        const isMobile = window.innerWidth < 640;
+        const step1Y = isMobile ? 118 : 158;
+        const step2Y = isMobile ? 182 : 244;
+
+        cardNodes.forEach((card, idx) => {
+          let diff = idx - activeIndex;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+
+          if (diff === 0) {
+            card.style.transform = 'translate3d(-50%, -50%, 60px) rotateX(0deg) scale(1)';
+            card.style.opacity = '1';
+            card.style.filter = 'blur(0px) brightness(1)';
+            card.style.zIndex = '30';
+            card.style.pointerEvents = 'auto';
+            card.style.borderColor = 'rgba(200, 155, 60, 0.55)';
+            card.style.boxShadow = '0 28px 64px -14px rgba(0, 0, 0, 0.65)';
+          } else if (diff === -1) {
+            card.style.transform = `translate3d(-50%, calc(-50% - ${step1Y}px), -30px) rotateX(-44deg) scale(0.88)`;
+            card.style.opacity = '0.84';
+            card.style.filter = 'blur(0.5px) brightness(0.78)';
+            card.style.zIndex = '20';
+            card.style.pointerEvents = 'auto';
+            card.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            card.style.boxShadow = '0 14px 32px -12px rgba(0, 0, 0, 0.45)';
+          } else if (diff === 1) {
+            card.style.transform = `translate3d(-50%, calc(-50% + ${step1Y}px), -30px) rotateX(44deg) scale(0.88)`;
+            card.style.opacity = '0.84';
+            card.style.filter = 'blur(0.5px) brightness(0.78)';
+            card.style.zIndex = '20';
+            card.style.pointerEvents = 'auto';
+            card.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+            card.style.boxShadow = '0 14px 32px -12px rgba(0, 0, 0, 0.45)';
+          } else if (diff === -2) {
+            card.style.transform = `translate3d(-50%, calc(-50% - ${step2Y}px), -95px) rotateX(-56deg) scale(0.76)`;
+            card.style.opacity = '0.48';
+            card.style.filter = 'blur(1.8px) brightness(0.62)';
+            card.style.zIndex = '10';
+            card.style.pointerEvents = 'auto';
+            card.style.borderColor = 'rgba(255, 255, 255, 0.10)';
+            card.style.boxShadow = 'none';
+          } else if (diff === 2) {
+            card.style.transform = `translate3d(-50%, calc(-50% + ${step2Y}px), -95px) rotateX(56deg) scale(0.76)`;
+            card.style.opacity = '0.48';
+            card.style.filter = 'blur(1.8px) brightness(0.62)';
+            card.style.zIndex = '10';
+            card.style.pointerEvents = 'auto';
+            card.style.borderColor = 'rgba(255, 255, 255, 0.10)';
+            card.style.boxShadow = 'none';
+          } else {
+            const sign = diff < 0 ? -1 : 1;
+            card.style.transform = `translate3d(-50%, calc(-50% + ${sign * (step2Y + 45)}px), -140px) rotateX(${sign * 65}deg) scale(0.66)`;
+            card.style.opacity = '0';
+            card.style.filter = 'blur(3px) brightness(0.4)';
+            card.style.zIndex = '1';
+            card.style.pointerEvents = 'none';
+          }
+        });
+
+        dotNodes.forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.className = 'w-7 h-1.5 rounded-full bg-gold-400 transition-all duration-300 cursor-pointer';
+          } else {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-white/25 hover:bg-white/50 transition-all duration-300 cursor-pointer';
+          }
+        });
+      }
+
+      function goTo(index) {
+        const total = categories.length;
+        activeIndex = ((index % total) + total) % total;
+        layoutCards();
+        updateText(activeIndex);
+      }
+
+      prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+      nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+
+      stage.addEventListener('mouseenter', () => { isPaused = true; });
+      stage.addEventListener('mouseleave', () => { isPaused = false; });
+
+      stage.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(activeIndex - 1);
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          goTo(activeIndex + 1);
+        }
+      });
+
+      stage.addEventListener('touchstart', e => {
+        isPaused = true;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', e => {
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(deltaY) > 32) {
+          goTo(activeIndex + (deltaY > 0 ? 1 : -1));
+        }
+        setTimeout(() => { isPaused = false; }, 3500);
+      }, { passive: true });
+
+      window.addEventListener('resize', layoutCards);
+
+      // Gentle autoplay when not interacting
+      setInterval(() => {
+        if (!isPaused) {
+          goTo(activeIndex + 1);
+        }
+      }, 5200);
+
+      // Initial render (sync text without fade delay)
+      elNum.textContent = categories[activeIndex].num;
+      elTag.textContent = categories[activeIndex].tag;
+      elTitle.textContent = categories[activeIndex].title;
+      elRoles.textContent = categories[activeIndex].roles;
+      elDesc.textContent = categories[activeIndex].desc;
+      layoutCards();
+    })();
+
+    // 3-Row Infinite Scroll Marquee (Sob Medida Para Sua Família)
+    (function initFamilyMarquee() {
+      const container = document.getElementById('family-marquee-rows');
+      if (!container) return;
+
+      const rows = [
+        {
+          directionClass: 'marquee-row--left',
+          items: [
+            {
+              code: '01',
+              title: 'Admissão e regularização',
+              desc: 'Contrato personalizado, cadastro no eSocial e suporte à CTPS Digital.',
+              img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '02',
+              title: 'Geração mensal do eSocial',
+              desc: 'Fechamento da folha, guia única DAE e recibos de pagamento prontos.',
+              img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '03',
+              title: 'Férias e 13º Salário',
+              desc: 'Controle de períodos aquisitivos, avisos prévios e parcelas sem taxa extra.',
+              img: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '04',
+              title: 'Cálculo de vale-transporte',
+              desc: 'Apuração exata por dias úteis, desconto legal de 6% e envio de recibos.',
+              img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '✦',
+              title: 'Envio direto por e-mail',
+              desc: 'Documentação organizada e pronta para imprimir e coletar assinaturas.',
+              img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=640&q=80'
+            }
+          ]
+        },
+        {
+          directionClass: 'marquee-row--right',
+          items: [
+            {
+              code: '05',
+              title: 'Jornada e horas extras',
+              desc: 'Folha de ponto mensal, horas extras, adicional noturno e demais adicionais.',
+              img: 'https://images.unsplash.com/photo-1508962914676-124849a017f6?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '06',
+              title: 'Salário-maternidade e INSS',
+              desc: 'Gestão completa de afastamentos, auxílio-doença e licença-maternidade.',
+              img: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '07',
+              title: 'Demissão e rescisão',
+              desc: 'Cálculo rescisório detalhado, termo de quitação, baixa e guias de FGTS.',
+              img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '08',
+              title: 'Orientações e retroativos',
+              desc: 'Esclarecimento de dúvidas no dia a dia e processamento de meses anteriores.',
+              img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '✦',
+              title: 'Orientação jurídica*',
+              desc: 'Boas práticas preventivas na relação entre empregador e colaborador.',
+              img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=80'
+            }
+          ]
+        },
+        {
+          directionClass: 'marquee-row--slow',
+          items: [
+            {
+              code: 'LGPD',
+              title: 'Procuração eletrônica',
+              desc: 'Acesso via certificado digital Dario & Alves, sem precisar da sua senha GOV.BR.',
+              img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '100%',
+              title: 'Garantia em contrato',
+              desc: 'Responsabilidade integral por eventuais juros ou multas por falha nossa.',
+              img: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '0%',
+              title: 'Sem fidelidade ou multa',
+              desc: 'Cancelamento livre a qualquer momento, com transparência total.',
+              img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: 'BR',
+              title: 'Analista dedicado',
+              desc: 'Atendimento humano via WhatsApp, telefone e e-mail em todo o Brasil.',
+              img: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=640&q=80'
+            },
+            {
+              code: '1975',
+              title: 'Tradição Dario & Alves',
+              desc: 'Mais de 50 anos de excelência em contabilidade e gestão de pessoas.',
+              img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=80'
+            }
+          ]
+        }
+      ];
+
+      rows.forEach(row => {
+        const track = document.createElement('div');
+        track.className = `marquee-row ${row.directionClass} gap-3.5 sm:gap-4`;
+
+        // Duplicate items twice for seamless infinite looping (-50% translate)
+        const loopItems = [...row.items, ...row.items];
+        loopItems.forEach((item, idx) => {
+          const card = document.createElement('a');
+          card.href = '#contato';
+          card.setAttribute('aria-hidden', idx >= row.items.length ? 'true' : 'false');
+          if (idx >= row.items.length) card.tabIndex = -1;
+          card.className = 'group relative shrink-0 w-[208px] sm:w-[248px] h-[176px] sm:h-[204px] rounded-2xl overflow-hidden border border-white/12 hover:border-gold-400/65 bg-brand-900 transition-colors duration-300';
+          card.addEventListener('click', () => selectModalidade('Assessoria Mensal Completa'));
+
+          card.innerHTML = `
+            <img
+              src="${item.img}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/500x420/0E2A56/C89B3C?text=Dario+%26+Alves'"
+              class="w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061123] via-[#061123]/65 to-[#061123]/20"></div>
+            <div class="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-gold-400 bg-brand-950/75 border border-gold-400/35 tabular-nums">${item.code}</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400/80 group-hover:scale-125 transition-transform"></span>
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-xs sm:text-sm font-bold text-white leading-snug">${item.title}</h4>
+                <p class="text-[11px] text-brand-100/80 leading-relaxed line-clamp-2">${item.desc}</p>
+              </div>
+            </div>
+          `;
+          track.appendChild(card);
+        });
+
+        container.appendChild(track);
+      });
+    })();
 
     // 3D Elliptical Orbit Animation (Continuous Delta-Time Loop)
     (function initHeroOrbit() {
